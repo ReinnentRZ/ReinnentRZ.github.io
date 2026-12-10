@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLAYER 1: REINNENT — 8-Bit Mario Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mario-sky': '#5C94FC',
+        'mario-red': '#E52521',
+        'overworld-green': '#43B047',
+        'coin-gold': '#FBD000',
+        'brick-brown': '#CE7700',
+        'light-yellow': '#FFF0C6',
+        'pure-white': '#FFFFFF',
+        'pure-black': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Press Start 2P"', 'sans-serif'],
+        'headline': ['"Press Start 2P"', 'sans-serif'],
+        'title': ['"Press Start 2P"', 'sans-serif'],
+        'body': ['"Press Start 2P"', 'sans-serif'],
+        'label': ['"Press Start 2P"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['24px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['12px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['11px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'arcade-press': '100ms',
+        'blink-prompt': '900ms',
+      },
+      transitionDelay: {
+        'arcade-press': '0ms',
+        'blink-prompt': '0ms',
+      },
+      transitionTimingFunction: {
+        'arcade-press': 'steps(2, end)',
+        'blink-prompt': 'steps(1, end)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes pixel-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.72; }
+    }
+    .animate-pixel-blink {
+      animation: pixel-blink 1s steps(1, end) infinite;
+    }
+    .brick-pattern {
+      background-color: #CE7700;
+      background-image:
+        linear-gradient(to right, #000000 3px, transparent 3px),
+        linear-gradient(to bottom, #000000 3px, transparent 3px);
+      background-size: 48px 24px;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-mario-sky text-pure-black font-body antialiased selection:bg-coin-gold selection:text-pure-black" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky HUD Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-pure-black border-b-4 border-pure-white shadow-[0px_4px_0px_0px_#000000]">
+    <nav class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md" aria-label="Primary HUD Navigation">
+      <a href="#start" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
+        <span data-design-text-token="label-lg" id="hud-score">SCORE: 000000</span>
+      </a>
+
+      <!-- Desktop HUD Links -->
+      <div class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#start" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
+          <span data-design-text-token="label-lg">START</span>
+        </a>
+        <a href="#world-1" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
+          <span data-design-text-token="label-lg">WORLD 1</span>
+        </a>
+        <a href="#world-2" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
+          <span data-design-text-token="label-lg">WORLD 2</span>
+        </a>
+        <a href="#player-2" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
+          <span data-design-text-token="label-lg">PLAYER 2</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle HUD menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center bg-coin-gold text-pure-black border-2 border-pure-white rounded-none p-gutter-xs cursor-pointer">
+        <span class="material-symbols-outlined text-title-md">menu</span>
+      </button>
+    </nav>
+
+    <!-- Mobile HUD Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-pure-black border-t-4 border-pure-white px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <a href="#start" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">START</a>
+      <a href="#world-1" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">WORLD 1</a>
+      <a href="#world-2" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">WORLD 2</a>
+      <a href="#player-2" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">PLAYER 2</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="start" class="relative overflow-hidden py-section px-gutter-md md:px-gutter-lg">
+      <!-- Decorative 8-bit Pixel Clouds -->
+      <div class="max-w-6xl mx-auto relative">
+        <div aria-hidden="true" class="hidden md:flex items-end gap-0 absolute -top-6 right-12 pointer-events-none">
+          <div class="w-8 h-6 bg-pure-white border-t-4 border-l-4 border-b-4 border-pure-black"></div>
+          <div class="w-12 h-10 bg-pure-white border-t-4 border-b-4 border-pure-black"></div>
+          <div class="w-8 h-6 bg-pure-white border-t-4 border-r-4 border-b-4 border-pure-black"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Column: Title, Class, RPG Bio Box, PRESS START -->
+          <div class="lg:col-span-8 flex flex-col items-start gap-gutter-lg">
+            <!-- Player 1 Title Plaque -->
+            <div class="bg-mario-red border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white [text-shadow:4px_4px_0px_#000000] text-balance">PLAYER 1: REINNENT</h1>
+            </div>
+
+            <!-- Class Subheading Badge -->
+            <div class="bg-pure-white border-4 border-pure-black rounded-none shadow-[4px_4px_0px_0px_#000000] px-gutter-md py-gutter-sm">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-pure-black">
+                CLASS: SOFTWARE &amp; ML ENGINEER
+              </p>
+            </div>
+
+            <!-- Classic RPG Dialogue Bio Box -->
+            <div class="w-full bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg">
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-pure-white text-pretty">I embrace a generalist approach to learning. I build web interfaces, train ML models, and wire up IoT hardware.</p>
+            </div>
+
+            <!-- PRESS START CTA Button -->
+            <a href="#world-1" id="press-start-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-coin-gold text-pure-black border-4 border-pure-black rounded-none px-gutter-xl py-gutter-md shadow-[6px_6px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg animate-pixel-blink">PRESS START</span>
+            </a>
+          </div>
+
+          <!-- Right Column: Square Pixel-Art Profile Placeholder -->
+          <div class="lg:col-span-4 flex justify-center lg:justify-end">
+            <div class="w-64 h-64 sm:w-72 sm:h-72 bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-md flex flex-col items-center justify-between">
+              <div class="w-full flex-1 bg-light-yellow border-4 border-pure-black rounded-none flex flex-col items-center justify-center gap-gutter-sm p-gutter-md">
+                <!-- 8-bit Pixel Character Silhouette SVG -->
+                <svg width="96" height="96" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="4" y="1" width="8" height="2" fill="#E52521"></rect>
+                  <rect x="3" y="3" width="10" height="2" fill="#E52521"></rect>
+                  <rect x="4" y="5" width="8" height="4" fill="#FBD000"></rect>
+                  <rect x="5" y="6" width="2" height="2" fill="#000000"></rect>
+                  <rect x="9" y="6" width="2" height="2" fill="#000000"></rect>
+                  <rect x="3" y="9" width="10" height="4" fill="#43B047"></rect>
+                  <rect x="4" y="13" width="3" height="2" fill="#CE7700"></rect>
+                  <rect x="9" y="13" width="3" height="2" fill="#CE7700"></rect>
+                </svg>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-pure-black">AVATAR_01</span>
+              </div>
+              <div class="w-full pt-gutter-sm flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-pure-black">LVL 99</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-pure-black">HP 100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- World 1: Education (Overworld Ground Level) -->
+    <section id="world-1" class="border-t-4 border-b-4 border-pure-black">
+      <!-- Overworld Grass Strip -->
+      <div class="h-6 bg-overworld-green border-b-4 border-pure-black"></div>
+
+      <!-- Brick Ground Container -->
+      <div class="brick-pattern py-section px-gutter-md md:px-gutter-lg">
+        <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+          <!-- Section Header -->
+          <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
+              WORLD 1: EDUCATION
+            </h2>
+          </div>
+
+          <!-- Brick Block & Mystery Box Education Items -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+            <!-- Item 1: University (Mystery Box / Brick Block) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-coin-gold border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-pure-white text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs self-start">
+                    STAGE 1-1
+                  </span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-black">
+                    Universitas Pembangunan Nasional “Veteran” Yogyakarta
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-pure-black">
+                    S1 Teknik Informatika
+                  </p>
+                </div>
+                <div class="w-12 h-12 shrink-0 bg-pure-white border-4 border-pure-black flex items-center justify-center">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-black">?</span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between pt-gutter-md border-t-4 border-pure-black">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-pure-black">POWER-UP: CS DEGREE</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs">CLEAR</span>
+              </footer>
+            </article>
+
+            <!-- Item 2: High School Placeholder (Brick Block) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-yellow border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-pure-white text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs self-start">
+                    STAGE 1-0
+                  </span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-black">
+                    SMA N 4 Yogyakarta
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-pure-black">
+                    Mathematics &amp; Natural Sciences
+                  </p>
+                </div>
+                <div class="w-12 h-12 shrink-0 bg-brick-brown border-4 border-pure-black flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md text-pure-black">school</span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between pt-gutter-md border-t-4 border-pure-black">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-pure-black">ORIGIN LEVEL</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs">1UP</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- World 2: Inventory (Portfolio Projects) -->
+    <section id="world-2" class="py-section px-gutter-md md:px-gutter-lg">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+        <!-- Section Header -->
+        <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
+            WORLD 2: INVENTORY
+          </h2>
+        </div>
+
+        <!-- 2 Project Cards Grid (Room for Future Items) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Card 1: Automated Message Bot (Aeris) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-coin-gold text-pure-black border-2 border-pure-black rounded-none px-gutter-sm py-gutter-xs">ITEM 01</span>
+                <span class="material-symbols-outlined text-title-md text-pure-black" aria-hidden="true">smart_toy</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-black">
+                Automated Message Bot (Aeris)
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pure-black text-pretty">
+                An AI-assisted WhatsApp reseller automation bot utilizing a state machine to parse orders and manage QRIS payments.
+              </p>
+            </header>
+
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black border-2 border-pure-black rounded-none px-gutter-sm py-gutter-xs">Go</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-coin-gold text-pure-black border-2 border-pure-black rounded-none px-gutter-sm py-gutter-xs">Gemini API</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black border-2 border-pure-black rounded-none px-gutter-sm py-gutter-xs">SQL</span>
+            </div>
+
+            <footer class="mt-auto pt-gutter-md border-t-4 border-pure-black flex items-center justify-end">
+              <a href="https://github.com/ReinnentRZ/automated-message" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-coin-gold text-pure-black border-4 border-pure-black rounded-none px-gutter-md py-gutter-sm shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">code</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">VIEW REPO</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 2: Adaptive Trading System -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-yellow border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black border-2 border-pure-black rounded-none px-gutter-sm py-gutter-xs">ITEM 02</span>
+                <span class="material-symbols-outlined text-title-md text-pure-black" aria-hidden="true">monitoring</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-black">
+                Adaptive Trading System
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pure-black text-pretty">
+                A quantitative trading system with multi-pair scanning and Hidden Markov Model regime detection.
+              </p>
+            </header>
+
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-coin-gold text-pure-black border-2 border-pure-black rounded-none px-gutter-sm py-gutter-xs">Python</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black border-2 border-pure-black rounded-none px-gutter-sm py-gutter-xs">Docker</span>
+            </div>
+
+            <footer class="mt-auto pt-gutter-md border-t-4 border-pure-black flex items-center justify-end">
+              <a href="https://github.com/ReinnentRZ/adaptive-trading-system" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-overworld-green text-pure-black border-4 border-pure-black rounded-none px-gutter-md py-gutter-sm shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">code</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">VIEW REPO</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- World 3: Co-Op Mode (Contact Section) -->
+    <section id="player-2" class="bg-pure-black border-t-4 border-pure-white py-section px-gutter-md md:px-gutter-lg">
+      <div class="max-w-4xl mx-auto flex flex-col items-center text-center gap-gutter-lg">
+        <div class="bg-mario-red border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[6px_6px_0px_0px_#000000]">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">
+            WORLD 3: CO-OP MODE
+          </h2>
+        </div>
+
+        <p data-design-text-token="title-md" class="font-title text-label-lg md:text-title-md text-coin-gold">
+          READY TO JOIN YOUR PARTY
+        </p>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-pure-white">
+          INSERT COIN TO SEND A MESSAGE
+        </p>
+
+        <!-- Arcade Contact Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-md">
+          <a href="mailto:reinnent@example.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-coin-gold text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">EMAIL</span>
+          </a>
+
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-overworld-green text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">LINKEDIN</span>
+          </a>
+
+          <a href="https://github.com/ReinnentRZ" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-pure-white text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">GITHUB</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-pure-black border-t-4 border-pure-black py-gutter-lg px-gutter-md text-center">
+    <p data-design-text-token="label-sm" class="font-label text-label-sm text-pure-white">
+      © 2026 REINNENT • THANK YOU FOR PLAYING!
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var scoreEl = document.getElementById('hud-score');
+      var score = 0;
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        var links = mobileMenu.querySelectorAll('.mobile-nav-link');
+        links.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      function addScore(points) {
+        score += points;
+        if (scoreEl) {
+          scoreEl.textContent = 'SCORE: ' + String(score).padStart(6, '0');
+        }
+      }
+
+      var pressStart = document.getElementById('press-start-btn');
+      if (pressStart) {
+        pressStart.addEventListener('click', function () {
+          addScore(100);
+        });
+      }
+
+      var coinButtons = document.querySelectorAll('.coin-action');
+      coinButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          addScore(200);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
