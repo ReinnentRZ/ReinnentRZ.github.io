@@ -271,19 +271,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- World 1: Education (Overworld Ground Level) -->
-    <section id="world-1" class="border-t-4 border-b-4 border-pure-black">
+    <!-- World 1: Education & Quests (Overworld Ground Level) -->
+    <section id="world-1" class="relative overflow-hidden border-t-4 border-b-4 border-pure-black">
       <!-- Overworld Grass Strip -->
-      <div class="h-6 bg-overworld-green border-b-4 border-pure-black"></div>
+      <div class="h-6 bg-overworld-green border-b-4 border-pure-black relative z-10"></div>
 
       <!-- Brick Ground Container -->
-      <div class="brick-pattern py-section px-gutter-md md:px-gutter-lg">
-        <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
-          <!-- Section Header -->
-          <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
-              WORLD 1: EDUCATION
-            </h2>
+      <div class="brick-pattern relative py-section px-gutter-md md:px-gutter-lg">
+        <canvas id="canvas-surface" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+        <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-gutter-xl">
+          <!-- Section Header + Interactive ? Blocks -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
+                WORLD 1: EDUCATION &amp; QUESTS
+              </h2>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <div class="relative">
+                <button type="button" data-qblock data-fact="SWE + ML!" aria-label="Mystery block 1" class="w-12 h-12 bg-coin-gold border-4 border-pure-black shadow-[4px_4px_0px_0px_#000000] font-headline text-headline-md text-pure-black flex items-center justify-center cursor-pointer hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-pure-white">?</button>
+              </div>
+              <div class="relative">
+                <button type="button" data-qblock data-fact="+100 EXP!" aria-label="Mystery block 2" class="w-12 h-12 bg-coin-gold border-4 border-pure-black shadow-[4px_4px_0px_0px_#000000] font-headline text-headline-md text-pure-black flex items-center justify-center cursor-pointer hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-pure-white">?</button>
+              </div>
+            </div>
           </div>
 
           <!-- Brick Block & Mystery Box Education Items -->
@@ -299,7 +312,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     Universitas Pembangunan Nasional “Veteran” Yogyakarta
                   </h3>
                   <p data-design-text-token="body-md" class="font-body text-body-md text-pure-black">
-                    S1 Teknik Informatika
+                    S1 Informatika
                   </p>
                 </div>
                 <div class="w-12 h-12 shrink-0 bg-pure-white border-4 border-pure-black flex items-center justify-center">
@@ -313,7 +326,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </footer>
             </article>
 
-            <!-- Item 2: High School Placeholder (Brick Block) -->
+            <!-- Item 2: High School (Brick Block) -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-yellow border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col justify-between gap-gutter-lg">
               <div class="flex items-start justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-sm">
@@ -337,6 +350,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-sm" class="font-label text-label-sm bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs">1UP</span>
               </footer>
             </article>
+          </div>
+
+          <!-- Active Quests (Experience) -->
+          <div class="flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg bg-pure-black text-coin-gold border-2 border-pure-white px-gutter-md py-gutter-sm self-start shadow-[4px_4px_0px_0px_#000000]">
+              ACTIVE QUESTS (EXPERIENCE)
+            </span>
+            <div id="quests-grid" class="grid grid-cols-1 gap-gutter-lg"></div>
           </div>
         </div>
       </div>
@@ -619,6 +640,157 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.fillRect(lx, ly, 2, 1);
         });
       });
+
+      // Surface Overworld Sparkles (#world-1)
+      var surfaceSparkles = Array.from({ length: 20 }, function (_, i) {
+        return { x: (i * 41) % 220, y: (i * 19) % 80, phase: i * 0.8 };
+      });
+
+      setupCanvas('canvas-surface', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h);
+        surfaceSparkles.forEach(function (s, i) {
+          var on = reducedMotion || Math.sin(t * 0.003 + s.phase) > 0.15;
+          if (!on) return;
+          var x = s.x % w;
+          var y = (s.y - (reducedMotion ? 0 : Math.floor((t * 0.004) % 12)) + h) % h;
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 208, 0, 0.75)' : 'rgba(255, 240, 198, 0.65)';
+          ctx.fillRect(x, y, 1, 1);
+        });
+      });
+
+      document.querySelectorAll('[data-qblock]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.classList.remove('animate-q-bounce');
+          void btn.offsetWidth;
+          btn.classList.add('animate-q-bounce');
+          addScore(100);
+
+          var pop = document.createElement('span');
+          pop.className = 'animate-coin-pop absolute -top-6 left-1/2 -translate-x-1/2 font-label text-label-sm text-coin-gold [text-shadow:2px_2px_0px_#000000] pointer-events-none whitespace-nowrap';
+          pop.textContent = btn.getAttribute('data-fact') || '+100';
+          btn.parentElement.appendChild(pop);
+          setTimeout(function () { pop.remove(); }, 700);
+        });
+      });
+
+      // Structured Experience Quests (single-place edit for LinkedIn-aligned updates)
+      var EXPERIENCE_DATA = [
+        {
+          questId: 'QUEST 01 · CONTRACT · 9 MOS',
+          status: 'PRESENT',
+          statusBg: 'bg-overworld-green',
+          badgeBg: 'bg-mario-red text-pure-white',
+          cardBg: 'bg-pure-white',
+          org: 'RUVY',
+          meta: 'Yogyakarta, Indonesia · On-site',
+          roles: [
+            { title: 'GCS Operator', period: 'Aug 2026 - Present · 5 mos', summary: 'ArduPilot and Unmanned Aerial Vehicle (UAV)' },
+            { title: 'Assistant GCS Operator', period: 'Apr 2026 - Aug 2026 · 5 mos', summary: 'Assisted the Main GCS Operator in monitoring real-time flight parameters and telemetry data.' }
+          ]
+        },
+        {
+          questId: 'QUEST 02 · 1 YR 9 MOS',
+          status: 'PRESENT',
+          statusBg: 'bg-overworld-green',
+          badgeBg: 'bg-coin-gold text-pure-black',
+          cardBg: 'bg-light-yellow',
+          org: 'Kelompok Studi Linux UPN "Veteran" Yogyakarta',
+          meta: '',
+          roles: [
+            { title: 'Deputy Director of Research Development', period: 'Jul 2026 - Present · 6 mos · Research & Development (R&D)', summary: '' },
+            { title: 'Research And Development Engineer', period: 'Apr 2025 - Jul 2026 · 1 yr 4 mos · Kota Yogyakarta · On-site', summary: 'Python, Steganography' }
+          ]
+        },
+        {
+          questId: 'QUEST 03 · CONTRACT · 11 MOS',
+          status: 'CLEAR',
+          statusBg: 'bg-pure-white',
+          badgeBg: 'bg-mario-sky text-pure-black',
+          cardBg: 'bg-pure-white',
+          org: 'HIMATIF UPN "Veteran" Yogyakarta',
+          meta: 'May 2025 - Mar 2026 · Kota Yogyakarta',
+          roles: [
+            { title: 'Human Resource Development Staff', period: 'Communication, Team Collaboration', summary: '' }
+          ]
+        }
+      ];
+
+      function renderQuests() {
+        var container = document.getElementById('quests-grid');
+        if (!container) return;
+        container.innerHTML = '';
+
+        EXPERIENCE_DATA.forEach(function (item) {
+          var article = document.createElement('article');
+          article.className = item.cardBg + ' border-4 border-pure-black shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md';
+
+          var topRow = document.createElement('div');
+          topRow.className = 'flex flex-wrap items-center justify-between gap-gutter-sm';
+
+          var qBadge = document.createElement('span');
+          qBadge.setAttribute('data-design-text-token', 'label-sm');
+          qBadge.className = 'font-label text-label-sm ' + item.badgeBg + ' border-2 border-pure-black px-gutter-sm py-gutter-xs';
+          qBadge.textContent = item.questId;
+
+          var sBadge = document.createElement('span');
+          sBadge.setAttribute('data-design-text-token', 'label-sm');
+          sBadge.className = 'font-label text-label-sm ' + item.statusBg + ' text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs';
+          sBadge.textContent = item.status;
+
+          topRow.appendChild(qBadge);
+          topRow.appendChild(sBadge);
+          article.appendChild(topRow);
+
+          var orgWrap = document.createElement('div');
+          var orgTitle = document.createElement('h3');
+          orgTitle.setAttribute('data-design-text-token', 'title-md');
+          orgTitle.className = 'font-title text-title-md text-pure-black';
+          orgTitle.textContent = item.org;
+          orgWrap.appendChild(orgTitle);
+
+          if (item.meta) {
+            var metaEl = document.createElement('p');
+            metaEl.setAttribute('data-design-text-token', 'label-sm');
+            metaEl.className = 'font-label text-label-sm text-pure-black/75 mt-gutter-xs';
+            metaEl.textContent = item.meta;
+            orgWrap.appendChild(metaEl);
+          }
+          article.appendChild(orgWrap);
+
+          var rolesWrap = document.createElement('div');
+          rolesWrap.className = 'border-l-4 border-pure-black pl-gutter-md flex flex-col gap-gutter-md';
+
+          item.roles.forEach(function (role) {
+            var roleDiv = document.createElement('div');
+            var rTitle = document.createElement('p');
+            rTitle.setAttribute('data-design-text-token', 'body-md');
+            rTitle.className = 'font-title text-body-md text-pure-black';
+            rTitle.textContent = role.title;
+
+            var rPeriod = document.createElement('p');
+            rPeriod.setAttribute('data-design-text-token', 'label-sm');
+            rPeriod.className = 'font-label text-label-sm text-pure-black/75 mt-gutter-xs';
+            rPeriod.textContent = role.period;
+
+            roleDiv.appendChild(rTitle);
+            roleDiv.appendChild(rPeriod);
+
+            if (role.summary) {
+              var rSum = document.createElement('p');
+              rSum.setAttribute('data-design-text-token', 'body-md');
+              rSum.className = 'font-body text-body-md text-pure-black mt-gutter-xs text-pretty';
+              rSum.textContent = role.summary;
+              roleDiv.appendChild(rSum);
+            }
+            rolesWrap.appendChild(roleDiv);
+          });
+
+          article.appendChild(rolesWrap);
+          container.appendChild(article);
+        });
+      }
+
+      renderQuests();
 
       // World 2: Dynamic GitHub Inventory
       var GITHUB_REPOS_URL = 'https://api.github.com/users/ReinnentRZ/repos?sort=updated&per_page=100';
