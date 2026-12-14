@@ -363,26 +363,77 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- World 2: Inventory (Portfolio Projects) -->
-    <section id="world-2" class="py-section px-gutter-md md:px-gutter-lg">
-      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
-        <!-- Section Header + Temporary Debug Badge -->
-        <div class="flex flex-col items-start gap-gutter-sm">
-          <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
-              WORLD 2: INVENTORY
-            </h2>
-          </div>
+    <!-- Power-Ups: Tech Stack (Underground Entry Chamber) -->
+    <section id="power-ups" class="relative overflow-hidden bg-[#1D223D] border-b-4 border-pure-black py-section px-gutter-md md:px-gutter-lg">
+      <canvas id="canvas-powerups" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
-          <p id="inventory-debug-badge" data-design-text-token="label-sm" class="inline-block font-label text-label-sm bg-pure-black text-coin-gold border-2 border-pure-white outline outline-2 outline-pure-black rounded-none shadow-[4px_4px_0px_0px_#000000] px-gutter-sm py-gutter-xs" aria-live="polite">
-            DEBUG: Fetching repos from GitHub API...
-          </p>
+      <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-gutter-xl">
+        <div class="inline-block self-start bg-coin-gold border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
+            POWER-UPS: TECH STACK
+          </h2>
         </div>
 
-        <!-- Dynamic Project Cards Grid -->
-        <div id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch" aria-live="polite">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+          <!-- Systems & Infra -->
+          <div class="bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mario-red text-pure-white border-2 border-pure-black px-gutter-sm py-gutter-xs self-start">
+              FIRE FLOWER · INFRA &amp; TOOLS
+            </span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-light-yellow text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Linux</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-light-yellow text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Git</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-light-yellow text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Docker</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-light-yellow text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Kubernetes</span>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs self-start">
+              SUPER STAR · LANGUAGES
+            </span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">C</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">C++</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Python</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">PHP</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Java</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- World 2: Inventory (Glowing Cavern - Horizontal Scroll) -->
+    <section id="world-2" class="relative overflow-hidden py-section px-gutter-md md:px-gutter-lg">
+      <canvas id="canvas-cavern" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+      <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-gutter-xl">
+        <!-- Section Header + Temporary Debug Badge + Scroll Arrows -->
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col items-start gap-gutter-sm">
+            <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
+                WORLD 2: INVENTORY
+              </h2>
+            </div>
+
+            <p id="inventory-debug-badge" data-design-text-token="label-sm" class="inline-block font-label text-label-sm bg-pure-black text-coin-gold border-2 border-pure-white outline outline-2 outline-pure-black rounded-none shadow-[4px_4px_0px_0px_#000000] px-gutter-sm py-gutter-xs" aria-live="polite">
+              DEBUG: Fetching repos from GitHub API...
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="inv-prev" type="button" aria-label="Scroll inventory left" class="bg-coin-gold text-pure-black border-4 border-pure-black px-gutter-md py-gutter-sm shadow-[4px_4px_0px_0px_#000000] font-label text-label-lg cursor-pointer hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-pure-white">◀</button>
+            <button id="inv-next" type="button" aria-label="Scroll inventory right" class="bg-coin-gold text-pure-black border-4 border-pure-black px-gutter-md py-gutter-sm shadow-[4px_4px_0px_0px_#000000] font-label text-label-lg cursor-pointer hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-pure-white">▶</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Dynamic Project Cards Track -->
+        <div id="inventory-grid" class="pixel-scrollbar flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-gutter-lg pb-gutter-md items-stretch" aria-live="polite">
           <!-- Initial 8-bit Loading State -->
-          <div id="inventory-loading" class="md:col-span-2 bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-xl flex items-center justify-center text-center">
+          <div id="inventory-loading" class="w-full shrink-0 bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-xl flex items-center justify-center text-center">
             <p data-design-text-token="title-md" class="font-title text-label-lg md:text-title-md text-coin-gold animate-retro-blink">
               LOADING INVENTORY...
             </p>
@@ -792,6 +843,91 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       renderQuests();
 
+      // Power-Ups Canvas (#power-ups)
+      var powerParticles = Array.from({ length: 18 }, function (_, i) {
+        return { x: (i * 27 + 9) % 200, speed: 0.015 + (i % 4) * 0.004, phase: i * 0.7 };
+      });
+
+      setupCanvas('canvas-powerups', function (ctx, w, h, t) {
+        ctx.fillStyle = '#1D223D';
+        ctx.fillRect(0, 0, w, h);
+
+        drawPipe(ctx, 4, h, 8);
+        drawPipe(ctx, w - 14, h, 8);
+
+        powerParticles.forEach(function (p, i) {
+          var px = (p.x + (reducedMotion ? 0 : Math.floor(Math.sin(t * 0.002 + p.phase) * 2))) % w;
+          var py = h - Math.floor(((reducedMotion ? i * 7 : t * p.speed + i * 9) % Math.max(12, h)));
+          ctx.fillStyle = i % 3 === 0 ? '#FBD000' : i % 3 === 1 ? '#E52521' : '#70D6FF';
+          ctx.fillRect(px, py, i % 4 === 0 ? 2 : 1, i % 4 === 0 ? 2 : 1);
+        });
+      });
+
+      // Glowing Crystal & Mushroom Cavern (#world-2)
+      var cavernSpores = Array.from({ length: 18 }, function (_, i) {
+        return { x: (i * 29) % 200, y: (i * 17) % 70, phase: i * 1.1 };
+      });
+      var cavernDroplets = Array.from({ length: 5 }, function (_, i) {
+        return { x: (i * 43 + 18) % 200, offset: i * 1.9 };
+      });
+
+      function drawCrystal(ctx, x, groundY, hCrystal, color, pulse) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x, groundY - hCrystal, 2, hCrystal);
+        ctx.fillRect(x - 1, groundY - Math.floor(hCrystal * 0.6), 4, Math.floor(hCrystal * 0.6));
+        ctx.fillStyle = pulse ? '#FFFFFF' : '#DDEEFF';
+        ctx.fillRect(x, groundY - hCrystal + 1, 1, 2);
+      }
+
+      setupCanvas('canvas-cavern', function (ctx, w, h, t) {
+        var bands = ['#181C32', '#202240', '#29274C', '#322A54'];
+        var bh = Math.ceil(h / bands.length);
+        bands.forEach(function (c, i) {
+          ctx.fillStyle = c;
+          ctx.fillRect(0, i * bh, w, bh + 1);
+        });
+
+        var px = reducedMotion ? 0 : Math.round((mouseNX - 0.5) * 3);
+        var groundY = h - 3;
+        var pulseA = !reducedMotion && Math.floor(t / 600) % 2 === 0;
+        var pulseB = !reducedMotion && Math.floor(t / 600) % 2 === 1;
+
+        drawCrystal(ctx, Math.floor(w * 0.08) + px, groundY, 8, '#5C94FC', pulseA);
+        drawCrystal(ctx, Math.floor(w * 0.14) + px, groundY, 5, '#43B047', pulseB);
+        drawPipe(ctx, Math.floor(w * 0.88) + px, groundY, 12);
+        drawCrystal(ctx, Math.floor(w * 0.81) + px, groundY, 7, '#FBD000', pulseA);
+
+        ctx.fillStyle = '#121526';
+        ctx.fillRect(0, groundY, w, 3);
+
+        cavernDroplets.forEach(function (d) {
+          var dx = d.x % w;
+          var prog = reducedMotion ? 0.3 : ((t * 0.0007 + d.offset) % 1);
+          var dy = Math.floor(prog * groundY);
+          ctx.fillStyle = '#70D6FF';
+          ctx.fillRect(dx, dy, 1, 2);
+        });
+
+        cavernSpores.forEach(function (f, i) {
+          var fx = Math.floor((f.x + (reducedMotion ? 0 : Math.sin(t * 0.0012 + f.phase) * 5) + w) % w);
+          var fy = Math.floor((f.y + (reducedMotion ? 0 : Math.cos(t * 0.001 + f.phase) * 3) + groundY) % groundY);
+          ctx.fillStyle = i % 2 === 0 ? '#7CE078' : '#70D6FF';
+          ctx.fillRect(fx, fy, 1, 1);
+        });
+      });
+
+      var invGridEl = document.getElementById('inventory-grid');
+      var invPrevBtn = document.getElementById('inv-prev');
+      var invNextBtn = document.getElementById('inv-next');
+      if (invGridEl && invPrevBtn && invNextBtn) {
+        invPrevBtn.addEventListener('click', function () {
+          invGridEl.scrollBy({ left: -380, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+        invNextBtn.addEventListener('click', function () {
+          invGridEl.scrollBy({ left: 380, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+      }
+
       // World 2: Dynamic GitHub Inventory
       var GITHUB_REPOS_URL = 'https://api.github.com/users/ReinnentRZ/repos?sort=updated&per_page=100';
       var DEFAULT_REPOS = [
@@ -873,7 +1009,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         article.setAttribute('data-component-id', 'card-elevated');
         article.setAttribute('data-component-type', 'card');
         article.setAttribute('data-component-variant', 'elevated');
-        article.className = 'h-full ' + cardBg + ' border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md';
+        article.className = 'w-[85vw] sm:w-[360px] md:w-[400px] shrink-0 snap-start ' + cardBg + ' border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md';
 
         var header = document.createElement('header');
         header.className = 'flex flex-col gap-gutter-sm';
@@ -979,7 +1115,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         grid.innerHTML = '';
         var box = document.createElement('div');
         box.id = 'inventory-loading';
-        box.className = 'md:col-span-2 bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-xl flex items-center justify-center text-center';
+        box.className = 'w-full shrink-0 bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-xl flex items-center justify-center text-center';
 
         var msg = document.createElement('p');
         msg.setAttribute('data-design-text-token', 'title-md');
