@@ -442,9 +442,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- World 3: Co-Op Mode (Contact Section) -->
-    <section id="player-2" class="bg-pure-black border-t-4 border-pure-white py-section px-gutter-md md:px-gutter-lg">
-      <div class="max-w-4xl mx-auto flex flex-col items-center text-center gap-gutter-lg">
+    <!-- World 3: Co-Op Mode / Cozy Campfire Night (Contact Section) -->
+    <section id="player-2" class="relative overflow-hidden bg-[#111524] border-t-4 border-pure-white py-section px-gutter-md md:px-gutter-lg min-h-[340px]">
+      <canvas id="canvas-night" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+      <div class="max-w-4xl mx-auto relative z-10 flex flex-col items-center text-center gap-gutter-lg">
         <div class="bg-mario-red border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[6px_6px_0px_0px_#000000]">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">
             WORLD 3: CO-OP MODE
@@ -456,7 +458,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </p>
 
         <p data-design-text-token="body-md" class="font-body text-body-md text-pure-white">
-          INSERT COIN TO SEND A MESSAGE
+          PULL UP A SEAT BY THE CAMPFIRE — SOFTWARE ENGINEERING &amp; MACHINE LEARNING
         </p>
 
         <!-- Arcade Contact Buttons -->
@@ -466,7 +468,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg" class="font-label text-label-lg">EMAIL</span>
           </a>
 
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-overworld-green text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+          <a href="https://www.linkedin.com/in/reinnent-rasika-zahrain-bb10b5310" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-overworld-green text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
             <span data-design-text-token="label-lg" class="font-label text-label-lg">LINKEDIN</span>
           </a>
@@ -927,6 +929,64 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           invGridEl.scrollBy({ left: 380, behavior: reducedMotion ? 'auto' : 'smooth' });
         });
       }
+
+      // Cozy Campfire Night (#player-2)
+      var nightSparks = Array.from({ length: 10 }, function (_, i) {
+        return { offset: i * 1.3, dx: (i % 5) - 2 };
+      });
+
+      setupCanvas('canvas-night', function (ctx, w, h, t) {
+        ctx.fillStyle = '#111524';
+        ctx.fillRect(0, 0, w, h);
+
+        for (var i = 0; i < 28; i++) {
+          var sx = (i * 37 + 5) % w;
+          var sy = (i * 19 + 2) % Math.max(8, Math.floor(h * 0.72));
+          var blink = reducedMotion || ((Math.floor(t / 500) + i) % 3 !== 0);
+          if (blink) {
+            ctx.fillStyle = i % 4 === 0 ? '#FBD000' : '#FFFFFF';
+            ctx.fillRect(sx, sy, 1, 1);
+          }
+        }
+
+        if (!reducedMotion) {
+          var cycle = (t * 0.00035) % 4;
+          if (cycle < 1) {
+            var stx = Math.floor(w * 0.2 + cycle * w * 0.55);
+            var sty = Math.floor(h * 0.12 + cycle * h * 0.22);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(stx, sty, 2, 1);
+            ctx.fillStyle = '#FBD000';
+            ctx.fillRect(stx - 3, sty - 1, 2, 1);
+          }
+        }
+
+        var gy = h - 3;
+        ctx.fillStyle = '#1F2937';
+        ctx.fillRect(0, gy, w, 3);
+
+        var fx = Math.floor(w * 0.84);
+        var flick = reducedMotion ? 0 : Math.floor(t / 180) % 2;
+        ctx.fillStyle = flick ? 'rgba(251, 208, 0, 0.25)' : 'rgba(229, 37, 33, 0.22)';
+        ctx.fillRect(fx - 10, gy, 21, 2);
+
+        ctx.fillStyle = '#7A4A2C';
+        ctx.fillRect(fx - 3, gy - 2, 7, 2);
+        ctx.fillStyle = '#E52521';
+        ctx.fillRect(fx - 2, gy - 5 - flick, 5, 3 + flick);
+        ctx.fillStyle = '#FBD000';
+        ctx.fillRect(fx - 1, gy - 4, 3, 2);
+        ctx.fillStyle = '#FFF0C6';
+        ctx.fillRect(fx, gy - 3, 1, 1);
+
+        nightSparks.forEach(function (sp, i) {
+          var progress = reducedMotion ? (i * 0.1) : ((t * 0.002 + sp.offset) % 1);
+          var sy = Math.floor(gy - 6 - progress * 14);
+          var sx = fx + sp.dx + (reducedMotion ? 0 : Math.floor(Math.sin(t * 0.005 + i)));
+          ctx.fillStyle = progress < 0.5 ? '#FBD000' : '#E52521';
+          ctx.fillRect(sx, sy, 1, 1);
+        });
+      });
 
       // World 2: Dynamic GitHub Inventory
       var GITHUB_REPOS_URL = 'https://api.github.com/users/ReinnentRZ/repos?sort=updated&per_page=100';
