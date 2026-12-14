@@ -100,9 +100,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .brick-pattern {
       background-color: #CE7700;
       background-image:
-        linear-gradient(to right, #000000 3px, transparent 3px),
-        linear-gradient(to bottom, #000000 3px, transparent 3px);
+        linear-gradient(to right, rgba(0, 0, 0, 0.85) 3px, transparent 3px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 3px, transparent 3px);
       background-size: 48px 24px;
+    }
+    canvas.pixel-bg {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    @keyframes buddy-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .buddy-idle {
+      animation: buddy-bob 1.2s steps(2, end) infinite;
+    }
+    @keyframes coin-pop {
+      0% { transform: translateY(0px); opacity: 1; }
+      60% { transform: translateY(-34px); opacity: 1; }
+      100% { transform: translateY(-44px); opacity: 0; }
+    }
+    .animate-coin-pop {
+      animation: coin-pop 0.65s steps(6, end) forwards;
+    }
+    @keyframes q-bounce {
+      0% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+    .animate-q-bounce {
+      animation: q-bounce 0.25s steps(2, end);
+    }
+    .pixel-scrollbar::-webkit-scrollbar {
+      height: 12px;
+    }
+    .pixel-scrollbar::-webkit-scrollbar-track {
+      background: #121526;
+      border: 2px solid #000000;
+    }
+    .pixel-scrollbar::-webkit-scrollbar-thumb {
+      background: #FBD000;
+      border: 2px solid #000000;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .buddy-idle, .animate-pixel-blink, .animate-retro-blink { animation: none; }
     }
   </style>
 </head>
@@ -123,6 +164,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="#world-1" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
           <span data-design-text-token="label-lg">WORLD 1</span>
         </a>
+        <a href="#power-ups" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
+          <span data-design-text-token="label-lg">POWER-UPS</span>
+        </a>
         <a href="#world-2" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
           <span data-design-text-token="label-lg">WORLD 2</span>
         </a>
@@ -141,25 +185,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div id="mobile-menu" class="hidden md:hidden bg-pure-black border-t-4 border-pure-white px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
       <a href="#start" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">START</a>
       <a href="#world-1" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">WORLD 1</a>
+      <a href="#power-ups" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">POWER-UPS</a>
       <a href="#world-2" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">WORLD 2</a>
       <a href="#player-2" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">PLAYER 2</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section id="start" class="relative overflow-hidden py-section px-gutter-md md:px-gutter-lg">
-      <!-- Decorative 8-bit Pixel Clouds -->
-      <div class="max-w-6xl mx-auto relative">
-        <div aria-hidden="true" class="hidden md:flex items-end gap-0 absolute -top-6 right-12 pointer-events-none">
-          <div class="w-8 h-6 bg-pure-white border-t-4 border-l-4 border-b-4 border-pure-black"></div>
-          <div class="w-12 h-10 bg-pure-white border-t-4 border-b-4 border-pure-black"></div>
-          <div class="w-8 h-6 bg-pure-white border-t-4 border-r-4 border-b-4 border-pure-black"></div>
-        </div>
+    <!-- Hero Section: Golden Sunset Overworld -->
+    <section id="start" class="relative overflow-hidden py-section px-gutter-md md:px-gutter-lg min-h-[540px] flex items-center">
+      <canvas id="canvas-sunset" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
+      <div class="max-w-6xl mx-auto w-full relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <!-- Left Column: Title, Class, RPG Bio Box, PRESS START -->
-          <div class="lg:col-span-8 flex flex-col items-start gap-gutter-lg">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
             <!-- Player 1 Title Plaque -->
             <div class="bg-mario-red border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
               <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white [text-shadow:4px_4px_0px_#000000] text-balance">PLAYER 1: REINNENT</h1>
@@ -174,7 +214,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Classic RPG Dialogue Bio Box -->
             <div class="w-full bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg">
-              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-pure-white text-pretty">I embrace a generalist approach to learning. I build web interfaces, train ML models, and wire up IoT hardware.</p>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-pure-white text-pretty">I embrace a generalist approach to learning. I build web interfaces and train machine learning models.</p>
             </div>
 
             <!-- PRESS START CTA Button -->
@@ -183,12 +223,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </a>
           </div>
 
-          <!-- Right Column: Square Pixel-Art Profile Placeholder -->
-          <div class="lg:col-span-4 flex justify-center lg:justify-end">
-            <div class="w-64 h-64 sm:w-72 sm:h-72 bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-md flex flex-col items-center justify-between">
+          <!-- Right Column: Pixel Buddy + Square Pixel-Art Profile Card -->
+          <div class="lg:col-span-5 flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-gutter-lg">
+            <!-- Interactive Pixel Buddy (cleanly beside Avatar card) -->
+            <div class="flex flex-col items-center order-2 sm:order-1">
+              <div id="buddy-bubble" data-design-text-token="label-sm" class="mb-gutter-sm bg-pure-white border-2 border-pure-black shadow-[3px_3px_0px_0px_#000000] px-gutter-sm py-gutter-xs font-label text-label-sm text-pure-black whitespace-nowrap">
+                HI! CLICK ME!
+              </div>
+              <button id="buddy-btn" type="button" aria-label="Say hello to pixel buddy" class="buddy-idle bg-transparent border-0 p-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-coin-gold">
+                <svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="5" y="2" width="5" height="2" fill="#43B047"></rect>
+                  <rect x="4" y="4" width="8" height="4" fill="#43B047"></rect>
+                  <rect x="9" y="4" width="2" height="2" fill="#FFFFFF"></rect>
+                  <rect x="10" y="4" width="1" height="1" fill="#000000"></rect>
+                  <rect x="11" y="5" width="3" height="3" fill="#43B047"></rect>
+                  <rect x="3" y="6" width="2" height="2" fill="#E52521"></rect>
+                  <rect x="4" y="8" width="6" height="4" fill="#43B047"></rect>
+                  <rect x="6" y="8" width="3" height="3" fill="#FFFFFF"></rect>
+                  <rect x="4" y="12" width="2" height="2" fill="#CE7700"></rect>
+                  <rect x="8" y="12" width="2" height="2" fill="#CE7700"></rect>
+                </svg>
+              </button>
+            </div>
+
+            <div class="order-1 sm:order-2 w-60 h-64 sm:w-64 sm:h-72 bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-md flex flex-col items-center justify-between">
               <div class="w-full flex-1 bg-light-yellow border-4 border-pure-black rounded-none flex flex-col items-center justify-center gap-gutter-sm p-gutter-md">
                 <!-- 8-bit Pixel Character Silhouette SVG -->
-                <svg width="96" height="96" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <svg width="88" height="88" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
                   <rect x="4" y="1" width="8" height="2" fill="#E52521"></rect>
                   <rect x="3" y="3" width="10" height="2" fill="#E52521"></rect>
                   <rect x="4" y="5" width="8" height="4" fill="#FBD000"></rect>
@@ -284,11 +345,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- World 2: Inventory (Portfolio Projects) -->
     <section id="world-2" class="py-section px-gutter-md md:px-gutter-lg">
       <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
-        <!-- Section Header -->
-        <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
-            WORLD 2: INVENTORY
-          </h2>
+        <!-- Section Header + Temporary Debug Badge -->
+        <div class="flex flex-col items-start gap-gutter-sm">
+          <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
+              WORLD 2: INVENTORY
+            </h2>
+          </div>
+
+          <p id="inventory-debug-badge" data-design-text-token="label-sm" class="inline-block font-label text-label-sm bg-pure-black text-coin-gold border-2 border-pure-white outline outline-2 outline-pure-black rounded-none shadow-[4px_4px_0px_0px_#000000] px-gutter-sm py-gutter-xs" aria-live="polite">
+            DEBUG: Fetching repos from GitHub API...
+          </p>
         </div>
 
         <!-- Dynamic Project Cards Grid -->
@@ -322,7 +389,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Arcade Contact Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-md">
-          <a href="mailto:reinnent@example.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-coin-gold text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+          <a href="mailto:reinnent@gmail.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-coin-gold text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
             <span data-design-text-token="label-lg" class="font-label text-label-lg">EMAIL</span>
           </a>
@@ -387,6 +454,170 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (event.target && event.target.closest('.coin-action')) {
           addScore(200);
         }
+      });
+
+      // Living Diorama Shared Canvas Engine & Buddy
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var CELL = 6;
+      var mouseNX = 0.5;
+      var mouseNY = 0.5;
+
+      window.addEventListener('mousemove', function (e) {
+        mouseNX = e.clientX / Math.max(1, window.innerWidth);
+        mouseNY = e.clientY / Math.max(1, window.innerHeight);
+        if (!reducedMotion && Math.random() < 0.35) {
+          var sp = document.createElement('span');
+          sp.style.cssText = 'position:fixed;left:' + (e.clientX + (Math.random() * 10 - 5)) + 'px;top:' + (e.clientY + (Math.random() * 10 - 5)) + 'px;width:5px;height:5px;background:' + (Math.random() > 0.5 ? '#FBD000' : '#70D6FF') + ';pointer-events:none;z-index:60;transition:transform 450ms steps(4,end),opacity 450ms steps(4,end);';
+          document.body.appendChild(sp);
+          requestAnimationFrame(function () {
+            sp.style.transform = 'translateY(-10px)';
+            sp.style.opacity = '0';
+          });
+          setTimeout(function () { sp.remove(); }, 460);
+        }
+      }, { passive: true });
+
+      var buddyBtn = document.getElementById('buddy-btn');
+      var buddyBubble = document.getElementById('buddy-bubble');
+      var buddyLines = ['HI! CLICK ME!', 'SUNSET TO CAVE!', 'TRY ? BLOCKS!', 'CHECK POWER-UPS!'];
+      var buddyIdx = 0;
+      if (buddyBtn && buddyBubble) {
+        buddyBtn.addEventListener('click', function () {
+          buddyIdx = (buddyIdx + 1) % buddyLines.length;
+          buddyBubble.textContent = buddyLines[buddyIdx];
+          addScore(50);
+        });
+      }
+
+      function setupCanvas(id, drawFrame) {
+        var canvas = document.getElementById(id);
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var w = 0, h = 0, visible = true;
+
+        function resize() {
+          var rect = canvas.getBoundingClientRect();
+          w = Math.max(1, Math.floor(rect.width / CELL));
+          h = Math.max(1, Math.floor(rect.height / CELL));
+          canvas.width = w;
+          canvas.height = h;
+          ctx.imageSmoothingEnabled = false;
+          drawFrame(ctx, w, h, performance.now());
+        }
+
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(resize).observe(canvas);
+        } else {
+          window.addEventListener('resize', resize);
+        }
+
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            visible = entries.some(function (e) { return e.isIntersecting; });
+          }, { rootMargin: '100px' }).observe(canvas);
+        }
+
+        function loop(t) {
+          if (visible && w > 0 && h > 0) drawFrame(ctx, w, h, t);
+          if (!reducedMotion) requestAnimationFrame(loop);
+        }
+
+        resize();
+        if (!reducedMotion) requestAnimationFrame(loop);
+      }
+
+      function drawCloud(ctx, x, y, color) {
+        ctx.fillStyle = color;
+        var cx = Math.floor(x), cy = Math.floor(y);
+        ctx.fillRect(cx + 2, cy, 6, 2);
+        ctx.fillRect(cx, cy + 2, 10, 3);
+      }
+
+      function drawHill(ctx, cx, baseY, r, color, highlight) {
+        for (var dy = 0; dy < r; dy++) {
+          var span = Math.floor(Math.sqrt(r * r - dy * dy) * 1.25);
+          ctx.fillStyle = color;
+          ctx.fillRect(cx - span, baseY - r + dy, span * 2, 1);
+          if (dy < r * 0.4) {
+            ctx.fillStyle = highlight;
+            ctx.fillRect(cx - span + 2, baseY - r + dy, Math.max(2, span), 1);
+          }
+        }
+      }
+
+      function drawPipe(ctx, x, groundY, height) {
+        ctx.fillStyle = '#2B7A30';
+        ctx.fillRect(x, groundY - height, 8, height);
+        ctx.fillStyle = '#43B047';
+        ctx.fillRect(x + 1, groundY - height, 3, height);
+        ctx.fillStyle = '#1D5921';
+        ctx.fillRect(x - 1, groundY - height, 10, 3);
+        ctx.fillStyle = '#63D467';
+        ctx.fillRect(x, groundY - height, 4, 2);
+      }
+
+      function drawBird(ctx, x, y, flap) {
+        ctx.fillStyle = '#3B1F2B';
+        ctx.fillRect(x, y + (flap ? 0 : 1), 1, 1);
+        ctx.fillRect(x + 1, y + 1, 1, 1);
+        ctx.fillRect(x + 2, y + (flap ? 0 : 1), 1, 1);
+      }
+
+      var sunsetLeaves = Array.from({ length: 14 }, function (_, i) {
+        return { x: (i * 37) % 200, y: (i * 23) % 90, speed: 0.012 + (i % 3) * 0.005, color: i % 2 === 0 ? '#FFE5B4' : '#FBD000' };
+      });
+
+      setupCanvas('canvas-sunset', function (ctx, w, h, t) {
+        var bands = ['#8A4F7D', '#D46A5E', '#F49D6E', '#F9C784', '#FFE5B4'];
+        var bh = Math.ceil(h / bands.length);
+        bands.forEach(function (c, i) {
+          ctx.fillStyle = c;
+          ctx.fillRect(0, i * bh, w, bh + 1);
+        });
+
+        var px = reducedMotion ? 0 : Math.round((mouseNX - 0.5) * 4);
+        var py = reducedMotion ? 0 : Math.round((mouseNY - 0.5) * 2);
+
+        var sx = Math.floor(w * 0.78) + Math.round(px * 0.5);
+        var sy = Math.floor(h * 0.56) + Math.round(py * 0.5);
+        ctx.fillStyle = '#FFEBC2';
+        ctx.fillRect(sx - 7, sy - 7, 14, 14);
+        ctx.fillStyle = '#FBD000';
+        ctx.fillRect(sx - 5, sy - 5, 10, 10);
+
+        var birdBaseX = reducedMotion ? Math.floor(w * 0.62) : Math.floor(((t * 0.006) % (w + 40)) - 20);
+        var flap = !reducedMotion && Math.floor(t / 240) % 2 === 0;
+        drawBird(ctx, birdBaseX, Math.floor(h * 0.24), flap);
+        drawBird(ctx, birdBaseX - 6, Math.floor(h * 0.28), !flap);
+        drawBird(ctx, birdBaseX - 11, Math.floor(h * 0.22), flap);
+
+        var shift1 = reducedMotion ? 0 : (t * 0.0038) % (w + 30);
+        var shift2 = reducedMotion ? 0 : (t * 0.0022) % (w + 30);
+        drawCloud(ctx, ((shift1 - 15) % (w + 20)) + px, Math.floor(h * 0.16), '#FFE5D9');
+        drawCloud(ctx, (((shift2 + w * 0.45) % (w + 20)) - 10) + Math.round(px * 0.6), Math.floor(h * 0.28), '#FFD6BA');
+
+        var groundY = h - 4;
+        var hillShift = Math.round(px * 1.2);
+        drawHill(ctx, Math.floor(w * 0.14) + hillShift, groundY, 15, '#2E6F40', '#43B047');
+        drawHill(ctx, Math.floor(w * 0.52) + hillShift, groundY, 11, '#265C36', '#3A9440');
+        drawPipe(ctx, Math.floor(w * 0.88) + hillShift, groundY, 11);
+
+        ctx.fillStyle = '#2B7A30';
+        ctx.fillRect(0, groundY, w, 4);
+
+        var sway = reducedMotion ? 0 : (Math.floor(t / 450) % 2 === 0 ? 1 : 0);
+        ctx.fillStyle = '#7CE078';
+        for (var gx = 4; gx < w; gx += 11) {
+          ctx.fillRect(gx, groundY - 1, 1, 1);
+          ctx.fillRect(gx + sway, groundY - 2, 1, 1);
+        }
+
+        sunsetLeaves.forEach(function (lf, idx) {
+          var lx = Math.floor((lf.x + (reducedMotion ? 0 : Math.sin(t * 0.001 + idx) * 6)) % w);
+          var ly = Math.floor((lf.y + (reducedMotion ? 0 : t * lf.speed)) % Math.max(10, groundY - 2));
+          ctx.fillStyle = lf.color;
+          ctx.fillRect(lx, ly, 2, 1);
+        });
       });
 
       // World 2: Dynamic GitHub Inventory
@@ -587,22 +818,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         grid.appendChild(box);
       }
 
+      function updateDebugBadge(message, state) {
+        var badge = document.getElementById('inventory-debug-badge');
+        if (!badge) return;
+
+        var toneClasses = 'bg-pure-black text-coin-gold border-2 border-pure-white outline outline-2 outline-pure-black';
+        if (state === 'api') {
+          toneClasses = 'bg-overworld-green text-pure-black border-2 border-pure-black';
+        } else if (state === 'fallback') {
+          toneClasses = 'bg-mario-red text-pure-white border-2 border-pure-black';
+        }
+
+        badge.className = 'inline-block font-label text-label-sm ' + toneClasses + ' rounded-none shadow-[4px_4px_0px_0px_#000000] px-gutter-sm py-gutter-xs';
+        badge.textContent = message;
+      }
+
       function loadGitHubInventory() {
         showInventoryLoading();
+        updateDebugBadge('DEBUG: Fetching repos from GitHub API...', 'loading');
 
         fetch(GITHUB_REPOS_URL, {
           headers: { Accept: 'application/vnd.github+json' }
         })
           .then(function (response) {
             if (!response.ok) {
-              throw new Error('GitHub API status: ' + response.status);
+              throw new Error('HTTP ' + response.status + (response.statusText ? ' ' + response.statusText : ''));
             }
             return response.json();
           })
           .then(function (repos) {
             if (!Array.isArray(repos)) {
-              throw new Error('Unexpected GitHub API payload');
+              throw new Error('Unexpected GitHub API payload (expected array)');
             }
+
+            console.log('[WORLD 2 DEBUG] Total public repos fetched:', repos.length);
+            repos.forEach(function (repo) {
+              console.log(
+                '[WORLD 2 DEBUG] Repo:',
+                repo && repo.name ? repo.name : '(unknown)',
+                '| topics:',
+                repo && Array.isArray(repo.topics) ? repo.topics : []
+              );
+            });
+
             var portfolioRepos = repos.filter(function (repo) {
               return (
                 repo &&
@@ -612,9 +870,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 })
               );
             });
-            renderInventory(portfolioRepos.length > 0 ? portfolioRepos : DEFAULT_REPOS);
+
+            if (portfolioRepos.length > 0) {
+              console.log('[WORLD 2 DEBUG] Fallback triggered: false | Loaded ' + portfolioRepos.length + ' repo(s) matching topic "portfolio".');
+              updateDebugBadge('DEBUG: Loaded ' + portfolioRepos.length + ' repos from API', 'api');
+              renderInventory(portfolioRepos);
+            } else {
+              var reason = '0 of ' + repos.length + ' repos have topic "portfolio"';
+              console.log('[WORLD 2 DEBUG] Fallback triggered: true | Reason:', reason);
+              updateDebugBadge('DEBUG: Fallback active - Reason: ' + reason, 'fallback');
+              renderInventory(DEFAULT_REPOS);
+            }
           })
-          .catch(function () {
+          .catch(function (error) {
+            var reason = error && error.message ? error.message : String(error || 'Unknown error');
+            console.log('[WORLD 2 DEBUG] Fallback triggered: true | Reason:', reason);
+            updateDebugBadge('DEBUG: Fallback active - Reason: ' + reason, 'fallback');
             renderInventory(DEFAULT_REPOS);
           });
       }
