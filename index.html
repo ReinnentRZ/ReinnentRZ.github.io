@@ -3,108 +3,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PLAYER 1: REINNENT — 8-Bit Mario Portfolio</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'mario-sky': '#5C94FC',
-        'mario-red': '#E52521',
-        'overworld-green': '#43B047',
-        'coin-gold': '#FBD000',
-        'brick-brown': '#CE7700',
-        'light-yellow': '#FFF0C6',
-        'pure-white': '#FFFFFF',
-        'pure-black': '#000000',
-      },
-      borderRadius: {
-        'none': '0px',
-        'DEFAULT': '0px',
-        'sm': '0px',
-        'md': '0px',
-        'lg': '0px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Press Start 2P"', 'sans-serif'],
-        'headline': ['"Press Start 2P"', 'sans-serif'],
-        'title': ['"Press Start 2P"', 'sans-serif'],
-        'body': ['"Press Start 2P"', 'sans-serif'],
-        'label': ['"Press Start 2P"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['40px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '400' }],
-        'display-lg-mobile': ['24px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
-        'headline-lg': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
-        'headline-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'title-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['12px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['11px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-sm': ['10px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
-      },
-      transitionDuration: {
-        'arcade-press': '100ms',
-        'blink-prompt': '900ms',
-      },
-      transitionDelay: {
-        'arcade-press': '0ms',
-        'blink-prompt': '0ms',
-      },
-      transitionTimingFunction: {
-        'arcade-press': 'steps(2, end)',
-        'blink-prompt': 'steps(1, end)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+  <script src="js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    @keyframes pixel-blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.72; }
-    }
-    .animate-pixel-blink {
-      animation: pixel-blink 1s steps(1, end) infinite;
-    }
-    @keyframes retro-blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.15; }
-    }
-    .animate-retro-blink {
-      animation: retro-blink 0.9s steps(1, end) infinite;
-    }
-    .brick-pattern {
-      background-color: #CE7700;
-      background-image:
-        linear-gradient(to right, #000000 3px, transparent 3px),
-        linear-gradient(to bottom, #000000 3px, transparent 3px);
-      background-size: 48px 24px;
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="min-h-[1024px] bg-mario-sky text-pure-black font-body antialiased selection:bg-coin-gold selection:text-pure-black" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -122,6 +24,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
         <a href="#world-1" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
           <span data-design-text-token="label-lg">WORLD 1</span>
+        </a>
+        <a href="#power-ups" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
+          <span data-design-text-token="label-lg">POWER-UPS</span>
         </a>
         <a href="#world-2" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
           <span data-design-text-token="label-lg">WORLD 2</span>
@@ -141,25 +46,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div id="mobile-menu" class="hidden md:hidden bg-pure-black border-t-4 border-pure-white px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
       <a href="#start" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">START</a>
       <a href="#world-1" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">WORLD 1</a>
+      <a href="#power-ups" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">POWER-UPS</a>
       <a href="#world-2" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">WORLD 2</a>
       <a href="#player-2" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">PLAYER 2</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section id="start" class="relative overflow-hidden py-section px-gutter-md md:px-gutter-lg">
-      <!-- Decorative 8-bit Pixel Clouds -->
-      <div class="max-w-6xl mx-auto relative">
-        <div aria-hidden="true" class="hidden md:flex items-end gap-0 absolute -top-6 right-12 pointer-events-none">
-          <div class="w-8 h-6 bg-pure-white border-t-4 border-l-4 border-b-4 border-pure-black"></div>
-          <div class="w-12 h-10 bg-pure-white border-t-4 border-b-4 border-pure-black"></div>
-          <div class="w-8 h-6 bg-pure-white border-t-4 border-r-4 border-b-4 border-pure-black"></div>
-        </div>
+    <!-- Hero Section: Golden Sunset Overworld -->
+    <section id="start" class="relative overflow-hidden py-section px-gutter-md md:px-gutter-lg min-h-[540px] flex items-center">
+      <canvas id="canvas-sunset" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
+      <div class="max-w-6xl mx-auto w-full relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <!-- Left Column: Title, Class, RPG Bio Box, PRESS START -->
-          <div class="lg:col-span-8 flex flex-col items-start gap-gutter-lg">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
             <!-- Player 1 Title Plaque -->
             <div class="bg-mario-red border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
               <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white [text-shadow:4px_4px_0px_#000000] text-balance">PLAYER 1: REINNENT</h1>
@@ -174,7 +75,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Classic RPG Dialogue Bio Box -->
             <div class="w-full bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg">
-              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-pure-white text-pretty">I embrace a generalist approach to learning. I build web interfaces, train ML models, and wire up IoT hardware.</p>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-pure-white text-pretty">I embrace a generalist approach to learning. I build web interfaces and train machine learning models.</p>
             </div>
 
             <!-- PRESS START CTA Button -->
@@ -183,12 +84,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </a>
           </div>
 
-          <!-- Right Column: Square Pixel-Art Profile Placeholder -->
-          <div class="lg:col-span-4 flex justify-center lg:justify-end">
-            <div class="w-64 h-64 sm:w-72 sm:h-72 bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-md flex flex-col items-center justify-between">
+          <!-- Right Column: Pixel Buddy + Square Pixel-Art Profile Card -->
+          <div class="lg:col-span-5 flex flex-col xl:flex-row items-center justify-center lg:justify-end gap-gutter-lg">
+            <!-- Interactive Pixel Buddy (cleanly beside/below Avatar card) -->
+            <div class="flex flex-col items-center order-2 xl:order-1">
+              <div id="buddy-bubble" aria-live="polite" data-design-text-token="label-sm" class="mb-gutter-sm max-w-[140px] text-center bg-pure-white border-2 border-pure-black shadow-[3px_3px_0px_0px_#000000] px-gutter-sm py-gutter-xs font-label text-label-sm text-pure-black">
+                HI! CLICK ME!
+              </div>
+              <button id="buddy-btn" type="button" aria-label="Say hello to pixel buddy" class="buddy-idle bg-transparent border-0 p-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-coin-gold">
+                <svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="5" y="2" width="5" height="2" fill="#43B047"></rect>
+                  <rect x="4" y="4" width="8" height="4" fill="#43B047"></rect>
+                  <rect x="9" y="4" width="2" height="2" fill="#FFFFFF"></rect>
+                  <rect x="10" y="4" width="1" height="1" fill="#000000"></rect>
+                  <rect x="11" y="5" width="3" height="3" fill="#43B047"></rect>
+                  <rect x="3" y="6" width="2" height="2" fill="#E52521"></rect>
+                  <rect x="4" y="8" width="6" height="4" fill="#43B047"></rect>
+                  <rect x="6" y="8" width="3" height="3" fill="#FFFFFF"></rect>
+                  <rect x="4" y="12" width="2" height="2" fill="#CE7700"></rect>
+                  <rect x="8" y="12" width="2" height="2" fill="#CE7700"></rect>
+                </svg>
+              </button>
+            </div>
+
+            <div class="order-1 xl:order-2 shrink-0 w-60 h-64 sm:w-64 sm:h-72 bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-md flex flex-col items-center justify-between">
               <div class="w-full flex-1 bg-light-yellow border-4 border-pure-black rounded-none flex flex-col items-center justify-center gap-gutter-sm p-gutter-md">
                 <!-- 8-bit Pixel Character Silhouette SVG -->
-                <svg width="96" height="96" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <svg width="88" height="88" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
                   <rect x="4" y="1" width="8" height="2" fill="#E52521"></rect>
                   <rect x="3" y="3" width="10" height="2" fill="#E52521"></rect>
                   <rect x="4" y="5" width="8" height="4" fill="#FBD000"></rect>
@@ -210,19 +132,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- World 1: Education (Overworld Ground Level) -->
-    <section id="world-1" class="border-t-4 border-b-4 border-pure-black">
+    <!-- World 1: Education & Quests (Overworld Ground Level) -->
+    <section id="world-1" class="relative overflow-hidden border-t-4 border-b-4 border-pure-black">
       <!-- Overworld Grass Strip -->
-      <div class="h-6 bg-overworld-green border-b-4 border-pure-black"></div>
+      <div class="h-6 bg-overworld-green border-b-4 border-pure-black relative z-10"></div>
 
       <!-- Brick Ground Container -->
-      <div class="brick-pattern py-section px-gutter-md md:px-gutter-lg">
-        <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
-          <!-- Section Header -->
-          <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
-              WORLD 1: EDUCATION
-            </h2>
+      <div class="brick-pattern relative py-section px-gutter-md md:px-gutter-lg">
+        <canvas id="canvas-surface" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+        <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-gutter-xl">
+          <!-- Section Header + Interactive ? Blocks -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
+                WORLD 1: EDUCATION &amp; QUESTS
+              </h2>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <div class="relative">
+                <button type="button" data-qblock data-fact="SWE + ML!" aria-label="Mystery block 1" class="w-12 h-12 bg-coin-gold border-4 border-pure-black shadow-[4px_4px_0px_0px_#000000] font-headline text-headline-md text-pure-black flex items-center justify-center cursor-pointer hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-pure-white">?</button>
+              </div>
+              <div class="relative">
+                <button type="button" data-qblock data-fact="+100 EXP!" aria-label="Mystery block 2" class="w-12 h-12 bg-coin-gold border-4 border-pure-black shadow-[4px_4px_0px_0px_#000000] font-headline text-headline-md text-pure-black flex items-center justify-center cursor-pointer hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-pure-white">?</button>
+              </div>
+            </div>
           </div>
 
           <!-- Brick Block & Mystery Box Education Items -->
@@ -238,7 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     Universitas Pembangunan Nasional “Veteran” Yogyakarta
                   </h3>
                   <p data-design-text-token="body-md" class="font-body text-body-md text-pure-black">
-                    S1 Teknik Informatika
+                    S1 Informatika
                   </p>
                 </div>
                 <div class="w-12 h-12 shrink-0 bg-pure-white border-4 border-pure-black flex items-center justify-center">
@@ -252,7 +187,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </footer>
             </article>
 
-            <!-- Item 2: High School Placeholder (Brick Block) -->
+            <!-- Item 2: High School (Brick Block) -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-yellow border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col justify-between gap-gutter-lg">
               <div class="flex items-start justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-sm">
@@ -277,24 +212,89 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </footer>
             </article>
           </div>
+
+          <!-- Active Quests (Experience) -->
+          <div class="flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg bg-pure-black text-coin-gold border-2 border-pure-white px-gutter-md py-gutter-sm self-start shadow-[4px_4px_0px_0px_#000000]">
+              ACTIVE QUESTS (EXPERIENCE)
+            </span>
+            <div id="quests-grid" class="grid grid-cols-1 gap-gutter-lg"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- World 2: Inventory (Portfolio Projects) -->
-    <section id="world-2" class="py-section px-gutter-md md:px-gutter-lg">
-      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
-        <!-- Section Header -->
-        <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+    <!-- Power-Ups: Tech Stack (Underground Entry Chamber) -->
+    <section id="power-ups" class="relative overflow-hidden bg-[#1D223D] border-b-4 border-pure-black py-section px-gutter-md md:px-gutter-lg">
+      <canvas id="canvas-powerups" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+      <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-gutter-xl">
+        <div class="inline-block self-start bg-coin-gold border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
-            WORLD 2: INVENTORY
+            POWER-UPS: TECH STACK
           </h2>
         </div>
 
-        <!-- Dynamic Project Cards Grid -->
-        <div id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch" aria-live="polite">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+          <!-- Systems & Infra -->
+          <div class="bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mario-red text-pure-white border-2 border-pure-black px-gutter-sm py-gutter-xs self-start">
+              FIRE FLOWER · INFRA &amp; TOOLS
+            </span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-light-yellow text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Linux</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-light-yellow text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Git</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-light-yellow text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Docker</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-light-yellow text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Kubernetes</span>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs self-start">
+              SUPER STAR · LANGUAGES
+            </span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">C</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">C++</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Python</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">PHP</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg bg-coin-gold text-pure-black border-2 border-pure-black px-gutter-md py-gutter-sm shadow-[3px_3px_0px_0px_#000000]">Java</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- World 2: Inventory (Glowing Cavern - Horizontal Scroll) -->
+    <section id="world-2" class="relative overflow-hidden py-section px-gutter-md md:px-gutter-lg">
+      <canvas id="canvas-cavern" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+      <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-gutter-xl">
+        <!-- Section Header + Temporary Debug Badge + Scroll Arrows -->
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col items-start gap-gutter-sm">
+            <div class="inline-block self-start bg-pure-white border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
+                WORLD 2: INVENTORY
+              </h2>
+            </div>
+
+            <p id="inventory-debug-badge" data-design-text-token="label-sm" class="inline-block font-label text-label-sm bg-pure-black text-coin-gold border-2 border-pure-white outline outline-2 outline-pure-black rounded-none shadow-[4px_4px_0px_0px_#000000] px-gutter-sm py-gutter-xs" aria-live="polite">
+              DEBUG: Fetching repos from GitHub API...
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="inv-prev" type="button" aria-label="Scroll inventory left" class="bg-coin-gold text-pure-black border-4 border-pure-black px-gutter-md py-gutter-sm shadow-[4px_4px_0px_0px_#000000] font-label text-label-lg cursor-pointer hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-pure-white">◀</button>
+            <button id="inv-next" type="button" aria-label="Scroll inventory right" class="bg-coin-gold text-pure-black border-4 border-pure-black px-gutter-md py-gutter-sm shadow-[4px_4px_0px_0px_#000000] font-label text-label-lg cursor-pointer hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-pure-white">▶</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Dynamic Project Cards Track -->
+        <div id="inventory-grid" class="pixel-scrollbar flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-gutter-lg pb-gutter-md items-stretch" aria-live="polite">
           <!-- Initial 8-bit Loading State -->
-          <div id="inventory-loading" class="md:col-span-2 bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-xl flex items-center justify-center text-center">
+          <div id="inventory-loading" class="w-full shrink-0 bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-xl flex items-center justify-center text-center">
             <p data-design-text-token="title-md" class="font-title text-label-lg md:text-title-md text-coin-gold animate-retro-blink">
               LOADING INVENTORY...
             </p>
@@ -303,9 +303,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- World 3: Co-Op Mode (Contact Section) -->
-    <section id="player-2" class="bg-pure-black border-t-4 border-pure-white py-section px-gutter-md md:px-gutter-lg">
-      <div class="max-w-4xl mx-auto flex flex-col items-center text-center gap-gutter-lg">
+    <!-- World 3: Co-Op Mode / Cozy Campfire Night (Contact Section) -->
+    <section id="player-2" class="relative overflow-hidden bg-[#111524] border-t-4 border-pure-white py-section px-gutter-md md:px-gutter-lg min-h-[340px]">
+      <canvas id="canvas-night" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+      <div class="max-w-4xl mx-auto relative z-10 flex flex-col items-center text-center gap-gutter-lg">
         <div class="bg-mario-red border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[6px_6px_0px_0px_#000000]">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">
             WORLD 3: CO-OP MODE
@@ -317,17 +319,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </p>
 
         <p data-design-text-token="body-md" class="font-body text-body-md text-pure-white">
-          INSERT COIN TO SEND A MESSAGE
+          PULL UP A SEAT BY THE CAMPFIRE — SOFTWARE ENGINEERING &amp; MACHINE LEARNING
         </p>
 
         <!-- Arcade Contact Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-md">
-          <a href="mailto:reinnent@example.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-coin-gold text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+          <a href="mailto:reinnent@gmail.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-coin-gold text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
             <span data-design-text-token="label-lg" class="font-label text-label-lg">EMAIL</span>
           </a>
 
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-overworld-green text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
+          <a href="https://www.linkedin.com/in/reinnent-rasika-zahrain-bb10b5310" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="coin-action inline-flex items-center justify-center gap-gutter-sm bg-overworld-green text-pure-black border-4 border-pure-white rounded-none px-gutter-lg py-gutter-md shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
             <span data-design-text-token="label-lg" class="font-label text-label-lg">LINKEDIN</span>
           </a>
@@ -347,281 +349,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </p>
   </footer>
 
-  <script>
-    (function () {
-      var menuBtn = document.getElementById('mobile-menu-btn');
-      var mobileMenu = document.getElementById('mobile-menu');
-      var scoreEl = document.getElementById('hud-score');
-      var score = 0;
-
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', function () {
-          var isHidden = mobileMenu.classList.toggle('hidden');
-          menuBtn.setAttribute('aria-expanded', String(!isHidden));
-        });
-
-        var links = mobileMenu.querySelectorAll('.mobile-nav-link');
-        links.forEach(function (link) {
-          link.addEventListener('click', function () {
-            mobileMenu.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-
-      function addScore(points) {
-        score += points;
-        if (scoreEl) {
-          scoreEl.textContent = 'SCORE: ' + String(score).padStart(6, '0');
-        }
-      }
-
-      var pressStart = document.getElementById('press-start-btn');
-      if (pressStart) {
-        pressStart.addEventListener('click', function () {
-          addScore(100);
-        });
-      }
-
-      document.addEventListener('click', function (event) {
-        if (event.target && event.target.closest('.coin-action')) {
-          addScore(200);
-        }
-      });
-
-      // World 2: Dynamic GitHub Inventory
-      var GITHUB_REPOS_URL = 'https://api.github.com/users/ReinnentRZ/repos?sort=updated&per_page=100';
-      var DEFAULT_REPOS = [
-        {
-          name: 'automated-message',
-          description: 'An AI-assisted WhatsApp reseller automation bot utilizing a state machine to parse orders and manage QRIS payments.',
-          language: 'Go',
-          topics: ['gemini-api', 'sql', 'portfolio'],
-          html_url: 'https://github.com/ReinnentRZ/automated-message'
-        },
-        {
-          name: 'adaptive-trading-system',
-          description: 'A quantitative trading system with multi-pair scanning and Hidden Markov Model regime detection.',
-          language: 'Python',
-          topics: ['docker', 'portfolio'],
-          html_url: 'https://github.com/ReinnentRZ/adaptive-trading-system'
-        }
-      ];
-      var CARD_ICONS = ['smart_toy', 'monitoring', 'terminal', 'memory', 'deployed_code', 'sports_esports'];
-
-      function formatRepoTitle(name) {
-        if (!name) return 'Untitled Quest';
-        return String(name)
-          .replace(/[-_]+/g, ' ')
-          .trim()
-          .split(/\s+/)
-          .map(function (word) {
-            if (word.length <= 3 && word === word.toUpperCase()) return word;
-            return word.charAt(0).toUpperCase() + word.slice(1);
-          })
-          .join(' ');
-      }
-
-      function formatTopicLabel(topic) {
-        return String(topic).replace(/[-_]+/g, ' ').trim();
-      }
-
-      function getSafeRepoUrl(url) {
-        if (typeof url === 'string' && /^https?:\/\//i.test(url)) {
-          return url;
-        }
-        return 'https://github.com/ReinnentRZ';
-      }
-
-      function buildTechTags(repo) {
-        var tags = [];
-        var seen = Object.create(null);
-
-        function pushTag(rawLabel) {
-          var label = String(rawLabel || '').trim();
-          if (!label) return;
-          var key = label.toLowerCase();
-          if (key === 'portfolio' || seen[key]) return;
-          seen[key] = true;
-          tags.push(label);
-        }
-
-        if (repo.language) {
-          pushTag(repo.language);
-        }
-        if (Array.isArray(repo.topics)) {
-          repo.topics.forEach(function (topic) {
-            if (String(topic).toLowerCase() === 'portfolio') return;
-            pushTag(formatTopicLabel(topic));
-          });
-        }
-        return tags;
-      }
-
-      function createProjectCard(repo, index) {
-        var isEven = index % 2 === 0;
-        var cardBg = isEven ? 'bg-pure-white' : 'bg-light-yellow';
-        var itemBadgeBg = isEven ? 'bg-coin-gold' : 'bg-overworld-green';
-        var actionBtnBg = isEven ? 'bg-coin-gold' : 'bg-overworld-green';
-        var itemNumber = String(index + 1).padStart(2, '0');
-        var iconName = CARD_ICONS[index % CARD_ICONS.length];
-
-        var article = document.createElement('article');
-        article.setAttribute('data-component-id', 'card-elevated');
-        article.setAttribute('data-component-type', 'card');
-        article.setAttribute('data-component-variant', 'elevated');
-        article.className = 'h-full ' + cardBg + ' border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md';
-
-        var header = document.createElement('header');
-        header.className = 'flex flex-col gap-gutter-sm';
-
-        var topRow = document.createElement('div');
-        topRow.className = 'flex items-center justify-between gap-gutter-sm';
-
-        var itemBadge = document.createElement('span');
-        itemBadge.setAttribute('data-design-text-token', 'label-sm');
-        itemBadge.className = 'font-label text-label-sm ' + itemBadgeBg + ' text-pure-black border-2 border-pure-black rounded-none px-gutter-sm py-gutter-xs';
-        itemBadge.textContent = 'ITEM ' + itemNumber;
-
-        var iconEl = document.createElement('span');
-        iconEl.className = 'material-symbols-outlined text-title-md text-pure-black';
-        iconEl.setAttribute('aria-hidden', 'true');
-        iconEl.textContent = iconName;
-
-        topRow.appendChild(itemBadge);
-        topRow.appendChild(iconEl);
-
-        var title = document.createElement('h3');
-        title.setAttribute('data-design-text-token', 'title-md');
-        title.className = 'font-title text-title-md text-pure-black';
-        title.textContent = formatRepoTitle(repo.name);
-
-        var desc = document.createElement('p');
-        desc.setAttribute('data-design-text-token', 'body-md');
-        desc.className = 'font-body text-body-md text-pure-black text-pretty';
-        desc.textContent = repo.description && String(repo.description).trim()
-          ? String(repo.description).trim()
-          : 'A featured power-up project crafted in the ReinnentRZ lab.';
-
-        header.appendChild(topRow);
-        header.appendChild(title);
-        header.appendChild(desc);
-        article.appendChild(header);
-
-        var tags = buildTechTags(repo);
-        if (tags.length > 0) {
-          var tagsWrap = document.createElement('div');
-          tagsWrap.className = 'flex flex-wrap gap-gutter-sm pt-gutter-xs';
-
-          tags.forEach(function (tag, tagIndex) {
-            var tagBg = (index + tagIndex) % 2 === 0 ? 'bg-overworld-green' : 'bg-coin-gold';
-            var badge = document.createElement('span');
-            badge.setAttribute('data-design-text-token', 'label-sm');
-            badge.className = 'font-label text-label-sm ' + tagBg + ' text-pure-black border-2 border-pure-black rounded-none px-gutter-sm py-gutter-xs';
-            badge.textContent = tag;
-            tagsWrap.appendChild(badge);
-          });
-
-          article.appendChild(tagsWrap);
-        }
-
-        var footer = document.createElement('footer');
-        footer.className = 'mt-auto pt-gutter-md border-t-4 border-pure-black flex items-center justify-end';
-
-        var link = document.createElement('a');
-        link.href = getSafeRepoUrl(repo.html_url);
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.setAttribute('data-component-id', 'button-with-icon');
-        link.setAttribute('data-component-type', 'button');
-        link.setAttribute('data-component-variant', 'with-icon');
-        link.className = 'coin-action inline-flex items-center justify-center gap-gutter-sm ' + actionBtnBg + ' text-pure-black border-4 border-pure-black rounded-none px-gutter-md py-gutter-sm shadow-[4px_4px_0px_0px_#000000] transition-transform duration-arcade-press ease-arcade-press hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000000]';
-
-        var linkIcon = document.createElement('span');
-        linkIcon.className = 'material-symbols-outlined text-label-lg';
-        linkIcon.setAttribute('aria-hidden', 'true');
-        linkIcon.textContent = 'code';
-
-        var linkText = document.createElement('span');
-        linkText.setAttribute('data-design-text-token', 'label-sm');
-        linkText.className = 'font-label text-label-sm';
-        linkText.textContent = 'VIEW REPO';
-
-        link.appendChild(linkIcon);
-        link.appendChild(linkText);
-        footer.appendChild(link);
-        article.appendChild(footer);
-
-        return article;
-      }
-
-      function renderInventory(repos) {
-        var grid = document.getElementById('inventory-grid');
-        if (!grid) return;
-
-        var items = Array.isArray(repos) && repos.length > 0 ? repos : DEFAULT_REPOS;
-        var fragment = document.createDocumentFragment();
-        items.forEach(function (repo, index) {
-          fragment.appendChild(createProjectCard(repo, index));
-        });
-
-        grid.innerHTML = '';
-        grid.appendChild(fragment);
-      }
-
-      function showInventoryLoading() {
-        var grid = document.getElementById('inventory-grid');
-        if (!grid || document.getElementById('inventory-loading')) return;
-
-        grid.innerHTML = '';
-        var box = document.createElement('div');
-        box.id = 'inventory-loading';
-        box.className = 'md:col-span-2 bg-pure-black border-4 border-pure-white outline outline-4 outline-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] p-gutter-xl flex items-center justify-center text-center';
-
-        var msg = document.createElement('p');
-        msg.setAttribute('data-design-text-token', 'title-md');
-        msg.className = 'font-title text-label-lg md:text-title-md text-coin-gold animate-retro-blink';
-        msg.textContent = 'LOADING INVENTORY...';
-
-        box.appendChild(msg);
-        grid.appendChild(box);
-      }
-
-      function loadGitHubInventory() {
-        showInventoryLoading();
-
-        fetch(GITHUB_REPOS_URL, {
-          headers: { Accept: 'application/vnd.github+json' }
-        })
-          .then(function (response) {
-            if (!response.ok) {
-              throw new Error('GitHub API status: ' + response.status);
-            }
-            return response.json();
-          })
-          .then(function (repos) {
-            if (!Array.isArray(repos)) {
-              throw new Error('Unexpected GitHub API payload');
-            }
-            var portfolioRepos = repos.filter(function (repo) {
-              return (
-                repo &&
-                Array.isArray(repo.topics) &&
-                repo.topics.some(function (topic) {
-                  return String(topic).toLowerCase() === 'portfolio';
-                })
-              );
-            });
-            renderInventory(portfolioRepos.length > 0 ? portfolioRepos : DEFAULT_REPOS);
-          })
-          .catch(function () {
-            renderInventory(DEFAULT_REPOS);
-          });
-      }
-
-      loadGitHubInventory();
-    })();
-  </script>
-
-
-</body></html>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
