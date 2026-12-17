@@ -445,7 +445,10 @@ export function initContributionHeatmap() {
       days.forEach((day, dIdx) => {
         const rawCount = Number(day && day.contributionCount);
         const count = Number.isFinite(rawCount) && rawCount >= 0 ? Math.floor(rawCount) : 0;
-        const lvl = count === 0 ? 0 : count <= 1 ? 1 : count <= 3 ? 2 : count <= 6 ? 3 : 4;
+        const rawLvl = Number(day && day.level);
+        const lvl = Number.isInteger(rawLvl) && rawLvl >= 0 && rawLvl <= 4
+          ? rawLvl
+          : (count === 0 ? 0 : count <= 1 ? 1 : count <= 3 ? 2 : count <= 6 ? 3 : 4);
         const cell = document.createElement('button');
         cell.type = 'button';
         cell.className = 'w-3 h-3 border border-black/60 cursor-pointer focus:outline-none focus:ring-1 focus:ring-coin-gold';
