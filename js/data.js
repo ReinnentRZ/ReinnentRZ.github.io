@@ -1,4 +1,20 @@
 export const GITHUB_REPOS_URL = 'https://api.github.com/users/ReinnentRZ/repos?sort=updated&per_page=100';
+export const GITHUB_EVENTS_URL = 'https://api.github.com/users/ReinnentRZ/events/public?per_page=15';
+export const GITHUB_STATS_URL = 'data/github-stats.json';
+
+// Fill repoId & categoryId from https://giscus.app after enabling Discussions on your repo
+export const GISCUS_CONFIG = {
+  repo: 'ReinnentRZ/portofolio-rei',
+  repoId: '',
+  category: 'General',
+  categoryId: ''
+};
+
+export const FALLBACK_COMMITS = [
+  { repo: 'ReinnentRZ/portofolio-rei', msg: 'refactor: modularize index.html with separation of concerns', date: 'Recent' },
+  { repo: 'ReinnentRZ/adaptive-trading-system', msg: 'feat: tune HMM regime detection parameters', date: 'Recent' },
+  { repo: 'ReinnentRZ/automated-message', msg: 'fix: handle QRIS payment timeout state', date: 'Recent' }
+];
 
 export const CARD_ICONS = [
   'smart_toy',

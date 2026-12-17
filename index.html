@@ -31,6 +31,9 @@
         <a href="#world-2" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
           <span data-design-text-token="label-lg">WORLD 2</span>
         </a>
+        <a href="#github-lab" class="font-label text-label-lg text-coin-gold [text-shadow:2px_2px_0px_#000000] hover:text-pure-white transition-colors">
+          <span data-design-text-token="label-lg">GITHUB</span>
+        </a>
         <a href="#player-2" class="font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000] hover:text-coin-gold transition-colors">
           <span data-design-text-token="label-lg">PLAYER 2</span>
         </a>
@@ -48,6 +51,7 @@
       <a href="#world-1" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">WORLD 1</a>
       <a href="#power-ups" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">POWER-UPS</a>
       <a href="#world-2" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">WORLD 2</a>
+      <a href="#github-lab" class="mobile-nav-link font-label text-label-lg text-coin-gold [text-shadow:2px_2px_0px_#000000]">GITHUB</a>
       <a href="#player-2" class="mobile-nav-link font-label text-label-lg text-pure-white [text-shadow:2px_2px_0px_#000000]">PLAYER 2</a>
     </div>
   </header>
@@ -303,6 +307,72 @@
       </div>
     </section>
 
+    <!-- Bonus Stage: GitHub Lab (Badges, Heatmap, Recent Commits, Top Languages & Stats) -->
+    <section id="github-lab" class="relative overflow-hidden bg-[#14192E] border-t-4 border-pure-black py-section px-gutter-md md:px-gutter-lg">
+      <canvas id="canvas-github-lab" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+      <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="inline-block self-start bg-overworld-green border-4 border-pure-black rounded-none shadow-[6px_6px_0px_0px_#000000] px-gutter-lg py-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-pure-black">
+              BONUS STAGE: GITHUB LAB
+            </h2>
+          </div>
+
+          <!-- Shields.io & Workflow Badges -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="border-2 border-pure-white bg-pure-black p-1 shadow-[4px_4px_0px_0px_#000000]">
+              <img src="https://img.shields.io/github/followers/ReinnentRZ?style=for-the-badge&color=43B047&labelColor=000000" alt="GitHub Followers" class="h-7 block">
+            </div>
+            <div class="border-2 border-pure-white bg-pure-black p-1 shadow-[4px_4px_0px_0px_#000000]">
+              <img src="https://img.shields.io/github/stars/ReinnentRZ?style=for-the-badge&color=FBD000&labelColor=000000" alt="GitHub Stars" class="h-7 block">
+            </div>
+            <div class="border-2 border-pure-white bg-pure-black px-gutter-md py-gutter-sm shadow-[4px_4px_0px_0px_#000000] font-label text-label-sm text-pure-white flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 bg-overworld-green inline-block" aria-hidden="true"></span>
+              PAGES: LIVE
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom 8-Bit Contribution Heatmap -->
+        <div class="bg-light-yellow border-4 border-pure-black shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs">8-BIT CONTRIBUTION MAP (1 YEAR)</span>
+            <span id="heatmap-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-pure-black/80">LOADING CONTRIBUTIONS...</span>
+          </div>
+          <div class="bg-[#0E1222] border-4 border-pure-black p-gutter-md overflow-x-auto pixel-scrollbar">
+            <div id="heatmap-grid" class="grid grid-flow-col grid-rows-7 gap-1 w-max"></div>
+          </div>
+        </div>
+
+        <!-- Recent Commits + Top Languages & Stats -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-7 bg-pure-white border-4 border-pure-black shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mario-red text-pure-white border-2 border-pure-black px-gutter-sm py-gutter-xs">RECENT COMMITS</span>
+              <span id="events-status" data-design-text-token="label-sm" class="font-label text-label-sm text-pure-black/70">LOADING...</span>
+            </div>
+            <div id="commit-feed" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-pure-white border-4 border-pure-black shadow-[6px_6px_0px_0px_#000000] p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-mario-sky text-pure-black border-2 border-pure-black px-gutter-sm py-gutter-xs self-start">TOP LANGUAGES &amp; STATS</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="bg-light-yellow border-2 border-pure-black p-gutter-sm text-center">
+                <div id="stat-repos" class="font-headline text-headline-md text-pure-black">--</div>
+                <div class="font-label text-label-sm mt-1">REPOS</div>
+              </div>
+              <div class="bg-coin-gold border-2 border-pure-black p-gutter-sm text-center">
+                <div id="stat-stars" class="font-headline text-headline-md text-pure-black">--</div>
+                <div class="font-label text-label-sm mt-1">STARS</div>
+              </div>
+            </div>
+            <div id="lang-bars" class="flex flex-col gap-gutter-sm pt-gutter-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- World 3: Co-Op Mode / Cozy Campfire Night (Contact Section) -->
     <section id="player-2" class="relative overflow-hidden bg-[#111524] border-t-4 border-pure-white py-section px-gutter-md md:px-gutter-lg min-h-[340px]">
       <canvas id="canvas-night" class="pixel-bg absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
@@ -338,6 +408,24 @@
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
             <span data-design-text-token="label-lg" class="font-label text-label-lg">GITHUB</span>
           </a>
+        </div>
+
+        <!-- Player Guestbook (Giscus / Interactive Fallback) -->
+        <div id="giscus-container" class="w-full text-left bg-[#1D223D] border-4 border-pure-white p-gutter-lg shadow-[6px_6px_0px_0px_#000000] flex flex-col gap-gutter-md text-pure-white mt-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b-2 border-pure-white/20 pb-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-coin-gold">PLAYER GUESTBOOK (GISCUS)</span>
+            <a href="https://github.com/ReinnentRZ/portofolio-rei/discussions" target="_blank" rel="noopener noreferrer" data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black px-gutter-sm py-gutter-xs border-2 border-pure-white hover:brightness-105">GITHUB DISCUSSIONS</a>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-gutter-sm">
+            <input id="guest-input" type="text" aria-label="Guestbook message" placeholder="Tulis pesan untuk Reinnent..." class="flex-1 bg-[#111524] border-2 border-pure-white/40 px-gutter-md py-gutter-sm font-body text-label-sm text-pure-white focus:outline-none focus:border-coin-gold">
+            <button id="guest-submit" type="button" class="bg-coin-gold text-pure-black border-2 border-pure-white px-gutter-md py-gutter-sm font-label text-label-sm cursor-pointer hover:brightness-105">POST (+50)</button>
+          </div>
+          <div id="guest-list" class="flex flex-col gap-gutter-sm">
+            <div class="bg-[#111524] border-2 border-pure-white/30 p-gutter-sm">
+              <div class="font-label text-label-sm text-[#7CE078]">@ReinnentRZ · Host</div>
+              <p class="font-body text-label-sm mt-1 text-pure-white">Welcome to the party! Leave a note here or via GitHub Discussions.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

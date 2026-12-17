@@ -1,10 +1,13 @@
 import { initWorlds } from './canvas-worlds.js';
 import {
   initBuddy,
+  initContributionHeatmap,
+  initGuestbook,
   initHudAndMenu,
   initInventoryScroll,
   initMysteryBlocks,
   loadGitHubInventory,
+  loadRecentCommits,
   renderQuests
 } from './ui.js';
 
@@ -17,3 +20,6 @@ renderQuests();
 initWorlds(reducedMotion);
 initInventoryScroll(reducedMotion);
 loadGitHubInventory();
+initContributionHeatmap();
+loadRecentCommits();
+initGuestbook();

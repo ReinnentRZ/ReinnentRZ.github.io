@@ -320,4 +320,24 @@ export function initWorlds(reducedMotion) {
       ctx.fillRect(sx, sy, 1, 1);
     });
   }, reducedMotion);
+
+  const labParticles = Array.from({ length: 16 }, (_, i) => ({
+    x: (i * 31 + 5) % 210,
+    y: (i * 19 + 3) % 90,
+    phase: i * 0.9
+  }));
+
+  setupCanvas('canvas-github-lab', (ctx, w, h, t) => {
+    ctx.fillStyle = '#14192E';
+    ctx.fillRect(0, 0, w, h);
+
+    labParticles.forEach((p, i) => {
+      const on = reducedMotion || Math.sin(t * 0.0025 + p.phase) > 0;
+      if (!on) return;
+      const px = p.x % w;
+      const py = p.y % h;
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(67, 176, 71, 0.55)' : i % 3 === 1 ? 'rgba(251, 208, 0, 0.45)' : 'rgba(112, 214, 255, 0.4)';
+      ctx.fillRect(px, py, 1, 1);
+    });
+  }, reducedMotion);
 }

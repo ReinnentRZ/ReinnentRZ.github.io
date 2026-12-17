@@ -3,7 +3,11 @@ import {
   CARD_ICONS,
   DEFAULT_REPOS,
   EXPERIENCE_DATA,
-  GITHUB_REPOS_URL
+  FALLBACK_COMMITS,
+  GITHUB_EVENTS_URL,
+  GITHUB_REPOS_URL,
+  GITHUB_STATS_URL,
+  GISCUS_CONFIG
 } from './data.js';
 
 let score = 0;
@@ -351,6 +355,8 @@ export function loadGitHubInventory() {
         throw new Error('Unexpected GitHub API payload (expected array)');
       }
 
+      renderRepoStats(repos);
+
       const portfolioRepos = repos.filter(
         (repo) =>
           repo &&
@@ -369,6 +375,225 @@ export function loadGitHubInventory() {
     .catch((error) => {
       const reason = error && error.message ? error.message : String(error || 'Unknown error');
       updateDebugBadge(`DEBUG: Fallback active - Reason: ${reason}`, 'fallback');
+      renderRepoStats(DEFAULT_REPOS);
       renderInventory(DEFAULT_REPOS);
     });
+}
+
+function renderRepoStats(repos) {
+  const reposEl = document.getElementById('stat-repos');
+  const starsEl = document.getElementById('stat-stars');
+  const barsEl = document.getElementById('lang-bars');
+  if (!reposEl || !starsEl || !barsEl || !Array.isArray(repos)) return;
+
+  reposEl.textContent = String(repos.length);
+  starsEl.textContent = String(repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0));
+
+  const counts = Object.create(null);
+  repos.forEach((r) => {
+    if (r && r.language) counts[r.language] = (counts[r.language] || 0) + 1;
+  });
+
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const total = sorted.reduce((acc, entry) => acc + entry[1], 0) || 1;
+  const barColors = ['#FBD000', '#43B047', '#5C94FC', '#E52521'];
+
+  barsEl.innerHTML = '';
+  sorted.forEach(([lang, count], idx) => {
+    const pct = Math.round((count / total) * 100);
+    const row = document.createElement('div');
+    row.className = 'flex flex-col gap-gutter-xs';
+
+    const labelRow = document.createElement('div');
+    labelRow.className = 'flex justify-between font-label text-label-sm text-pure-black';
+    const langSpan = document.createElement('span');
+    langSpan.textContent = lang;
+    const pctSpan = document.createElement('span');
+    pctSpan.textContent = `${pct}%`;
+    labelRow.append(langSpan, pctSpan);
+
+    const track = document.createElement('div');
+    track.className = 'w-full h-4 bg-[#111524] border-2 border-pure-black';
+    const fill = document.createElement('div');
+    fill.className = 'h-full';
+    fill.style.width = `${pct}%`;
+    fill.style.backgroundColor = barColors[idx % barColors.length];
+    track.appendChild(fill);
+
+    row.append(labelRow, track);
+    barsEl.appendChild(row);
+  });
+}
+
+export function initContributionHeatmap() {
+  const grid = document.getElementById('heatmap-grid');
+  const hint = document.getElementById('heatmap-hint');
+  if (!grid) return;
+
+  const colors = ['#1E2440', '#2B7A30', '#43B047', '#7CE078', '#FBD000'];
+
+  function renderWeeks(weeks, total, isSample) {
+    grid.innerHTML = '';
+    weeks.forEach((week, wIdx) => {
+      const days = Array.isArray(week.contributionDays) ? week.contributionDays : [];
+      days.forEach((day, dIdx) => {
+        const count = Number(day.contributionCount || 0);
+        const lvl = count === 0 ? 0 : count <= 1 ? 1 : count <= 3 ? 2 : count <= 6 ? 3 : 4;
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'w-3 h-3 border border-black/60 cursor-pointer focus:outline-none focus:ring-1 focus:ring-coin-gold';
+        cell.style.backgroundColor = colors[lvl];
+        const dateLabel = day.date || `Week ${wIdx + 1}, Day ${dIdx + 1}`;
+        cell.title = `${dateLabel}: ${count} contributions`;
+        cell.setAttribute('aria-label', `${dateLabel}: ${count} contributions`);
+        cell.addEventListener('click', () => {
+          addScore(10);
+          if (hint) hint.textContent = `${dateLabel}: ${count} COMMITS (+10 SCORE!)`;
+        });
+        grid.appendChild(cell);
+      });
+    });
+    if (hint && typeof total === 'number') {
+      hint.textContent = `${total} CONTRIBUTIONS${isSample ? ' (SAMPLE)' : ' (1 YEAR)'} · CLICK A TILE`;
+    }
+  }
+
+  fetch(GITHUB_STATS_URL)
+    .then((r) => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then((data) => {
+      if (data && Array.isArray(data.weeks) && data.weeks.length > 0) {
+        renderWeeks(data.weeks, data.totalContributions, Boolean(data.isSample));
+      } else {
+        throw new Error('Empty stats');
+      }
+    })
+    .catch(() => {
+      const fallbackWeeks = Array.from({ length: 52 }, (_, w) => ({
+        contributionDays: Array.from({ length: 7 }, (_, d) => {
+          const seed = (w * 7 + d * 13 + (w % 5)) % 11;
+          return { contributionCount: seed < 4 ? 0 : seed - 3, date: `Week ${w + 1} Day ${d + 1}` };
+        })
+      }));
+      renderWeeks(fallbackWeeks, 482, true);
+    });
+}
+
+export function loadRecentCommits() {
+  const feed = document.getElementById('commit-feed');
+  const status = document.getElementById('events-status');
+  if (!feed) return;
+
+  function renderFeed(items, label) {
+    if (status) status.textContent = label;
+    feed.innerHTML = '';
+    items.slice(0, 3).forEach((it) => {
+      const row = document.createElement('div');
+      row.className = 'bg-light-yellow border-2 border-pure-black p-gutter-sm flex flex-col gap-1';
+
+      const top = document.createElement('div');
+      top.className = 'flex justify-between gap-2 font-label text-label-sm';
+      const repoSpan = document.createElement('span');
+      repoSpan.className = 'text-mario-red';
+      repoSpan.textContent = it.repo;
+      const dateSpan = document.createElement('span');
+      dateSpan.className = 'text-pure-black/70';
+      dateSpan.textContent = it.date;
+      top.append(repoSpan, dateSpan);
+
+      const msgEl = document.createElement('p');
+      msgEl.className = 'font-body text-label-sm text-pure-black mt-1 text-pretty';
+      msgEl.textContent = it.msg;
+
+      row.append(top, msgEl);
+      feed.appendChild(row);
+    });
+  }
+
+  const CACHE_KEY = 'rei_gh_events_v1';
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && Date.now() - cached.ts < 15 * 60 * 1000 && Array.isArray(cached.items) && cached.items.length > 0) {
+      renderFeed(cached.items, 'LIVE API (CACHED)');
+      return;
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+
+  fetch(GITHUB_EVENTS_URL, { headers: { Accept: 'application/vnd.github+json' } })
+    .then((r) => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then((events) => {
+      const pushes = [];
+      if (Array.isArray(events)) {
+        events.forEach((ev) => {
+          if (ev.type === 'PushEvent' && ev.payload && Array.isArray(ev.payload.commits)) {
+            ev.payload.commits.forEach((c) => {
+              pushes.push({
+                repo: ev.repo ? ev.repo.name : 'ReinnentRZ',
+                msg: String(c.message || '').split('\n')[0],
+                date: ev.created_at ? ev.created_at.slice(0, 10) : ''
+              });
+            });
+          }
+        });
+      }
+      if (pushes.length > 0) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: pushes }));
+        } catch {
+          // Ignore quota errors
+        }
+        renderFeed(pushes, 'LIVE API');
+      } else {
+        renderFeed(FALLBACK_COMMITS, 'SAMPLE FALLBACK');
+      }
+    })
+    .catch(() => renderFeed(FALLBACK_COMMITS, 'SAMPLE FALLBACK'));
+}
+
+export function initGuestbook() {
+  const container = document.getElementById('giscus-container');
+  if (container && GISCUS_CONFIG.repoId && GISCUS_CONFIG.categoryId) {
+    container.innerHTML = '';
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', GISCUS_CONFIG.repo);
+    script.setAttribute('data-repo-id', GISCUS_CONFIG.repoId);
+    script.setAttribute('data-category', GISCUS_CONFIG.category);
+    script.setAttribute('data-category-id', GISCUS_CONFIG.categoryId);
+    script.setAttribute('data-mapping', 'pathname');
+    script.setAttribute('data-theme', 'dark');
+    script.setAttribute('crossorigin', 'anonymous');
+    script.async = true;
+    container.appendChild(script);
+    return;
+  }
+
+  const gInput = document.getElementById('guest-input');
+  const gBtn = document.getElementById('guest-submit');
+  const gList = document.getElementById('guest-list');
+  if (gBtn && gInput && gList) {
+    gBtn.addEventListener('click', () => {
+      const val = gInput.value.trim();
+      if (!val) return;
+      const item = document.createElement('div');
+      item.className = 'bg-[#111524] border-2 border-coin-gold p-gutter-sm';
+      const author = document.createElement('div');
+      author.className = 'font-label text-label-sm text-coin-gold';
+      author.textContent = '@you · local preview';
+      const body = document.createElement('p');
+      body.className = 'font-body text-label-sm mt-1 text-pure-white';
+      body.textContent = val;
+      item.append(author, body);
+      gList.prepend(item);
+      gInput.value = '';
+      addScore(50);
+    });
+  }
 }
