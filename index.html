@@ -1,6 +1,8 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://giscus.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://img.shields.io; connect-src 'self' https://api.github.com; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>PLAYER 1: REINNENT — 8-Bit Mario Portfolio</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="js/tailwind-config.js"></script>
@@ -417,7 +419,7 @@
             <a href="https://github.com/ReinnentRZ/portofolio-rei/discussions" target="_blank" rel="noopener noreferrer" data-design-text-token="label-sm" class="font-label text-label-sm bg-overworld-green text-pure-black px-gutter-sm py-gutter-xs border-2 border-pure-white hover:brightness-105">GITHUB DISCUSSIONS</a>
           </div>
           <div class="flex flex-col sm:flex-row gap-gutter-sm">
-            <input id="guest-input" type="text" aria-label="Guestbook message" placeholder="Tulis pesan untuk Reinnent..." class="flex-1 bg-[#111524] border-2 border-pure-white/40 px-gutter-md py-gutter-sm font-body text-label-sm text-pure-white focus:outline-none focus:border-coin-gold">
+            <input id="guest-input" type="text" maxlength="280" aria-label="Guestbook message" placeholder="Tulis pesan untuk Reinnent..." class="flex-1 bg-[#111524] border-2 border-pure-white/40 px-gutter-md py-gutter-sm font-body text-label-sm text-pure-white focus:outline-none focus:border-coin-gold">
             <button id="guest-submit" type="button" class="bg-coin-gold text-pure-black border-2 border-pure-white px-gutter-md py-gutter-sm font-label text-label-sm cursor-pointer hover:brightness-105">POST (+50)</button>
           </div>
           <div id="guest-list" class="flex flex-col gap-gutter-sm">

@@ -177,7 +177,13 @@ function formatRepoTitle(name) {
 }
 
 function getSafeRepoUrl(url) {
-  return typeof url === 'string' && /^https?:\/\//i.test(url) ? url : 'https://github.com/ReinnentRZ';
+  if (typeof url !== 'string') return 'https://github.com/ReinnentRZ';
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : 'https://github.com/ReinnentRZ';
+  } catch {
+    return 'https://github.com/ReinnentRZ';
+  }
 }
 
 function buildTechTags(repo) {
@@ -437,13 +443,15 @@ export function initContributionHeatmap() {
     weeks.forEach((week, wIdx) => {
       const days = Array.isArray(week.contributionDays) ? week.contributionDays : [];
       days.forEach((day, dIdx) => {
-        const count = Number(day.contributionCount || 0);
+        const rawCount = Number(day && day.contributionCount);
+        const count = Number.isFinite(rawCount) && rawCount >= 0 ? Math.floor(rawCount) : 0;
         const lvl = count === 0 ? 0 : count <= 1 ? 1 : count <= 3 ? 2 : count <= 6 ? 3 : 4;
         const cell = document.createElement('button');
         cell.type = 'button';
         cell.className = 'w-3 h-3 border border-black/60 cursor-pointer focus:outline-none focus:ring-1 focus:ring-coin-gold';
         cell.style.backgroundColor = colors[lvl];
-        const dateLabel = day.date || `Week ${wIdx + 1}, Day ${dIdx + 1}`;
+        const rawDate = day && typeof day.date === 'string' ? day.date.slice(0, 32) : '';
+        const dateLabel = rawDate || `Week ${wIdx + 1}, Day ${dIdx + 1}`;
         cell.title = `${dateLabel}: ${count} contributions`;
         cell.setAttribute('aria-label', `${dateLabel}: ${count} contributions`);
         cell.addEventListener('click', () => {
@@ -515,9 +523,24 @@ export function loadRecentCommits() {
   const CACHE_KEY = 'rei_gh_events_v1';
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (cached && Date.now() - cached.ts < 15 * 60 * 1000 && Array.isArray(cached.items) && cached.items.length > 0) {
-      renderFeed(cached.items, 'LIVE API (CACHED)');
-      return;
+    if (
+      cached &&
+      typeof cached.ts === 'number' &&
+      Date.now() - cached.ts < 15 * 60 * 1000 &&
+      Array.isArray(cached.items) &&
+      cached.items.length > 0
+    ) {
+      const safeCached = cached.items
+        .filter((it) => it && typeof it.repo === 'string' && typeof it.msg === 'string')
+        .map((it) => ({
+          repo: it.repo.slice(0, 100),
+          msg: it.msg.slice(0, 200),
+          date: typeof it.date === 'string' ? it.date.slice(0, 20) : ''
+        }));
+      if (safeCached.length > 0) {
+        renderFeed(safeCached, 'LIVE API (CACHED)');
+        return;
+      }
     }
   } catch {
     // Ignore storage read errors
@@ -580,7 +603,7 @@ export function initGuestbook() {
   const gList = document.getElementById('guest-list');
   if (gBtn && gInput && gList) {
     gBtn.addEventListener('click', () => {
-      const val = gInput.value.trim();
+      const val = gInput.value.trim().slice(0, 280);
       if (!val) return;
       const item = document.createElement('div');
       item.className = 'bg-[#111524] border-2 border-coin-gold p-gutter-sm';
@@ -592,6 +615,9 @@ export function initGuestbook() {
       body.textContent = val;
       item.append(author, body);
       gList.prepend(item);
+      while (gList.children.length > 20) {
+        gList.removeChild(gList.lastElementChild);
+      }
       gInput.value = '';
       addScore(50);
     });

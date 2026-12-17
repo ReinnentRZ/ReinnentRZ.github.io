@@ -5,14 +5,16 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   update-stats:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Fetch contribution calendar via GitHub GraphQL
         env:
@@ -35,7 +37,9 @@ jobs:
                   }
                 }
               }
-            }' -f login="$GH_USER" --jq '.data.user.contributionsCollection.contributionCalendar' > data/github-stats.json
+            }' -f login="$GH_USER" --jq '.data.user.contributionsCollection.contributionCalendar' > data/github-stats.tmp.json
+          jq -e '.weeks | length > 0' data/github-stats.tmp.json > /dev/null
+          mv data/github-stats.tmp.json data/github-stats.json
 
       - name: Commit updated stats
         run: |
